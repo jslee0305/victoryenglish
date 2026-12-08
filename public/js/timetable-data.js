@@ -8,7 +8,7 @@
 //   first: 이 묶음이 시작되는 학교/구분 이름 (TT_GROUPS 의 school 값)
 //   style: 'dark' = 버건디 박스, 'light' = 밝은색 박스
 window.TT_SECTIONS = [
-  { first: '동덕여고', title: '서문여고 동덕여고 Pre내신 시간표', open: '1/3(일) 순차 개강', style: 'dark' },
+  { first: '동덕여고', title: '서문여고·동덕여고 Pre내신 시간표', open: '1/3(일) 순차 개강', style: 'dark' },
   { first: '중등부', title: '중등부 12월 시간표', open: '12/16(수) 순차 개강', style: 'light' }
 ];
 

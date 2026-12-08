@@ -71,7 +71,8 @@
       var kind = mid ? 'mid' : 'high';
 
       var sec = (window.TT_SECTIONS || []).filter(function (x) { return x.first === sc.school; })[0];
-      var h = '<div>' + (sec ? renderSection(sec) : '');
+      var later = sec && (window.TT_SECTIONS || []).indexOf(sec) > 0;
+      var h = '<div' + (later ? ' style="margin-top: 48px;"' : '') + '>' + (sec ? renderSection(sec) : '');
       // 묶음 제목이 학교 이름을 이미 담고 있으면(중등부) 학교 제목은 생략
       if (!(sec && sec.title.indexOf(sc.school) === 0)) h += '<h2 class="m-gtitle" style="margin: 0 0 14px; font-size: 36px; font-weight: 900; color: #6E1A2B;">' + esc(sc.school) + '</h2>';
       h += '<div style="overflow-x: auto;"><div role="table" aria-label="' + esc(sc.school) + ' 시간표" class="m-table" style="min-width: 800px; border: 1px solid #E8D6D9; border-radius: 12px; overflow: hidden;">';

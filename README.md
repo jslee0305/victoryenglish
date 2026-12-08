@@ -1,17 +1,17 @@
 # 빅토리영어학원 홈페이지 (victoryenglish.kr)
 
-빌드 도구 없는 순수 HTML 사이트입니다. Cloudflare Pages가 이 저장소를 그대로 배포합니다.
-(빌드 명령: 없음 / 출력 폴더: `/`)
+빌드 도구 없는 순수 HTML 사이트입니다. 사이트 파일은 모두 `public/` 폴더에 있고, Cloudflare Workers(정적 파일)가 `main` 브랜치를 자동 배포합니다(설정: `wrangler.jsonc`).
+(빌드 명령: 없음 / 배포 명령: `npx wrangler deploy`)
 
 ## 자주 고치는 곳
 | 바꿀 내용 | 파일 |
 |---|---|
-| 시간표·반·개강일·상세보기·공지 팝업 | `js/timetable-data.js` |
-| 중등부 페이지 | `middle/index.html` |
-| 고등부 페이지 | `high/index.html` |
-| 학원소개·오시는 길 | `about/index.html` |
-| 수강후기 / 교습비 안내 | `reviews/index.html`, `fees/index.html` |
-| 색·모바일 화면 규칙 | `css/site.css` |
+| 시간표·반·개강일·상세보기·공지 팝업 | `public/js/timetable-data.js` |
+| 중등부 페이지 | `public/middle/index.html` |
+| 고등부 페이지 | `public/high/index.html` |
+| 학원소개·오시는 길 | `public/about/index.html` |
+| 수강후기 / 교습비 안내 | `public/reviews/index.html`, `public/fees/index.html` |
+| 색·모바일 화면 규칙 | `public/css/site.css` |
 
 상단 메뉴와 맨 아래 학원 정보는 각 페이지에 같은 내용이 들어 있으니, 바꿀 때는 모든 `index.html`을 함께 고칩니다.
 

@@ -1,0 +1,9 @@
+{
+  // Cloudflare 배포 설정. 사이트 파일은 public/ 폴더에 있습니다.
+  "name": "victoryenglish",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

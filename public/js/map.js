@@ -4,9 +4,8 @@
 (function () {
   'use strict';
   var NAVER_MAP_KEY = 'od2z4k94ox';                       // 예: 'abcd1234ef'
-  var ADDRESS = '서울특별시 서초구 서초대로 30';
   var LABEL = '빅토리영어학원';
-  var FALLBACK = { lat: 37.4859, lng: 126.9822 }; // 주소 검색이 안 될 때 쓰는 대략적 위치(이수역 부근)
+  var POSITION = { lat: 37.48556, lng: 126.98581 }; // 현진빌딩 좌표 (구글 플러스코드 FXPP+68 서울)
 
   var box = document.getElementById('naver-map');
   if (!box || !NAVER_MAP_KEY) return;
@@ -14,7 +13,7 @@
   window.navermap_authFailure = function () { /* 인증 실패: 그림 지도를 그대로 둠 */ };
 
   var s = document.createElement('script');
-  s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY) + '&submodules=geocoder';
+  s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY) + '';
   s.onload = function () {
     if (!window.naver || !naver.maps) return;
     // 링크(그림 지도)를 같은 모양의 상자로 바꾼 뒤 그 안에 지도를 그림
@@ -44,15 +43,7 @@
       wrap.appendChild(link);
     }
 
-    var fallback = new naver.maps.LatLng(FALLBACK.lat, FALLBACK.lng);
-    if (naver.maps.Service && naver.maps.Service.geocode) {
-      naver.maps.Service.geocode({ query: ADDRESS }, function (status, res) {
-        var a = status === naver.maps.Service.Status.OK && res.v2 && res.v2.addresses && res.v2.addresses[0];
-        draw(a ? new naver.maps.LatLng(+a.y, +a.x) : fallback);
-      });
-    } else {
-      draw(fallback);
-    }
+    draw(new naver.maps.LatLng(POSITION.lat, POSITION.lng));
   };
   document.body.appendChild(s);
 })();

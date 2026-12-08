@@ -10,7 +10,8 @@
 | 중등부 페이지 | `public/middle/index.html` |
 | 고등부 페이지 | `public/high/index.html` |
 | 학원소개·오시는 길 | `public/about/index.html` |
-| 수강후기 / 교습비 안내 | `public/reviews/index.html`, `public/fees/index.html` |
+| 수강후기 | `public/reviews/index.html` |
+| 교습비등 게시표 (법정 양식 PDF, 맨 아래 링크) | `public/fees/tuition.pdf` 파일을 새 PDF로 교체 |
 | 색·모바일 화면 규칙 | `public/css/site.css` |
 
 상단 메뉴와 맨 아래 학원 정보는 각 페이지에 같은 내용이 들어 있으니, 바꿀 때는 모든 `index.html`을 함께 고칩니다.

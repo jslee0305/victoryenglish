@@ -3,7 +3,7 @@
    키가 없거나 지도를 못 불러오면 원래의 그림 지도(누르면 네이버 지도로 이동)가 그대로 보입니다. */
 (function () {
   'use strict';
-  var NAVER_MAP_KEY = '';                       // 예: 'abcd1234ef'
+  var NAVER_MAP_KEY = 'od2z4k94ox';                       // 예: 'abcd1234ef'
   var ADDRESS = '서울특별시 서초구 서초대로 30';
   var LABEL = '빅토리영어학원';
   var FALLBACK = { lat: 37.4859, lng: 126.9822 }; // 주소 검색이 안 될 때 쓰는 대략적 위치(이수역 부근)

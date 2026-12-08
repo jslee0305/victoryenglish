@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수강신청 | 빅토리영어학원</title>
+<meta name="description" content="빅토리영어학원 수강신청">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="빅토리영어학원">
+<meta property="og:title" content="수강신청 | 빅토리영어학원">
+<meta property="og:description" content="빅토리영어학원 수강신청">
+<meta property="og:image" content="https://victoryenglish.kr/assets/og.png">
+<meta property="og:url" content="https://victoryenglish.kr/apply/">
+<link rel="canonical" href="https://victoryenglish.kr/apply/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #2A1A1C; background: #F4F1EE;">
+<a class="skip" href="#main">본문 바로가기</a>
+<header style="background: #FFFFFF;">
+<div style="padding: 28px 20px 16px; display: flex; justify-content: center;">
+<a href="/" class="m-logo" style="display: flex; align-items: center; gap: 16px; text-decoration: none;">
+<img src="/assets/logo.png" alt="VICTORY 로고" width="92" height="91" style="width: 92px; height: 91px; display: block;">
+<span style="display: flex; flex-direction: column;"><span class="m-tag" style="font-size: 14px; color: #A07A3C; font-weight: 700;">중고등 내신수능 전문</span><span class="m-name" style="font-weight: 900; font-size: 38px; color: #6E1A2B; line-height: 1.2;">빅토리영어학원</span></span>
+</a>
+</div>
+<nav aria-label="주 메뉴" class="m-gnav" style="background: #6E1A2B; color: #FFFFFF; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 42px; font-size: 21px; font-weight: 700;">
+<a href="/about/" style="color: inherit; text-decoration: none; padding: 16px 8px;">학원소개</a>
+<a href="/middle/" style="color: inherit; text-decoration: none; padding: 16px 8px;">중등부</a>
+<a href="/high/" style="color: inherit; text-decoration: none; padding: 16px 8px;">고등부</a>
+<a href="https://forms.gle/khnWUiebouB6LyhHA" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; padding: 16px 8px;">레벨테스트 신청</a>
+<a class="m-apply" href="/apply/" style="color: #F2C46D; text-decoration: none; padding: 16px 8px; box-shadow: inset 0 -3px 0 #F2C46D;" aria-current="page">수강신청</a>
+<a href="https://blog.naver.com/victory0579" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; padding: 16px 8px;">학원 블로그</a>
+<a href="/reviews/" style="color: inherit; text-decoration: none; padding: 16px 8px;">수강후기</a>
+</nav>
+</header>
+<main id="main"><section class="mm-hero" style="background:#6E1A2B;color:#FFFFFF;"><div style="max-width:1000px;margin:0 auto;padding:56px 20px 48px;text-align:center;"><h1 style="margin:0;font-size:40px;font-weight:900;line-height:1.35;">수강신청</h1><p style="margin:12px 0 0;font-size:17px;color:#EBD9DC;">원하는 반을 골라 신청해 주세요. 확인 후 학원에서 연락드려요.</p></div></section><section class="mm-sec" style="padding:48px 20px 72px;"><div class="mb-card"><div id="apply-loading" class="mb-small" style="text-align:center">불러오는 중…</div>
+<div id="apply-guest" hidden style="text-align:center">
+<p style="font-size:18px;margin:0 0 8px;">수강신청은 회원가입 후 할 수 있어요.</p>
+<p class="mb-small" style="margin:0 0 20px;">처음 오시는 학생은 <a href="https://forms.gle/khnWUiebouB6LyhHA" target="_blank" rel="noopener">레벨테스트 신청</a>을 먼저 해 주세요.</p>
+<a class="mb-btn" href="/login/?next=/apply/">로그인</a> <a class="mb-btn mb-btn-line" href="/join/">회원가입</a></div>
+<div id="apply-member" hidden>
+<div class="mb-hello"><span id="hello-name"></span> <button type="button" class="mb-link" id="logout">로그아웃</button></div>
+<form id="apply-form" class="mb-form" novalidate>
+<h2>수강신청</h2>
+<div class="mb-row"><label>학생 이름<input name="student_name" required></label>
+<label>학교<input name="school" required></label>
+<label>학년<select name="grade" required><option value="">선택</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option></select></label></div>
+<label>신청할 반<select name="class" id="class-select" required><option value="">반을 골라 주세요</option></select></label>
+<label>문의·요청 사항 <span class="mb-small">(선택)</span><textarea name="memo" rows="3" maxlength="500"></textarea></label>
+<p class="mb-msg" role="alert"></p>
+<button class="mb-btn" type="submit">신청하기</button>
+<p class="mb-small">신청하시면 학원에서 확인 후 연락드리고, 수강료는 결제선생 청구서로 따로 보내 드려요.</p>
+</form>
+<h2 class="mb-h2">신청 내역</h2>
+<div id="my-apps"></div>
+<details class="mb-withdraw"><summary>회원 탈퇴</summary>
+<p class="mb-small">탈퇴하면 회원 정보와 신청 내역이 바로 지워지고 되돌릴 수 없어요.</p>
+<form id="withdraw-form" class="mb-form" novalidate><label>비밀번호 확인<input name="password" type="password" autocomplete="current-password" required></label>
+<p class="mb-msg" role="alert"></p><button class="mb-btn mb-btn-line" type="submit">탈퇴하기</button></form></details>
+</div></div></section></main>
+<footer id="contact" style="background: #4A1220; color: #EBD9DC;">
+<div style="max-width: 1160px; margin: 0 auto; padding: 40px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; line-height: 1.8;">
+<div>
+<p style="margin: 0 0 8px; color: #FFFFFF; font-weight: 700; font-size: 17px;">빅토리영어학원</p>
+<p style="margin: 0;">서울시 서초구 서초대로 30 현진빌딩 2, 3, 4층</p>
+<p style="margin: 0;">대표전화 <a href="tel:025880579" style="color: #FFFFFF;">02-588-0579</a> · <a href="http://pf.kakao.com/_HzUBG" target="_blank" rel="noopener" style="color: #FFFFFF;">카카오톡 채널</a></p>
+<p style="margin: 0;">학원운영시간 평일 14시 ~ 22시</p>
+</div>
+<div style="font-size: 13px; color: #D9BFC4;">
+<p style="margin: 0;">(주)빅토리에듀 (빅토리영어학원)</p>
+<p style="margin: 0;">사업자등록번호 609-87-02878 · 학원등록번호 제13864호</p>
+<p style="margin: 0;"><a href="/fees/" target="_blank" rel="noopener" onclick="var w=window.open(this.href,'tuition','width=640,height=900,scrollbars=yes,resizable=yes');if(w){w.focus();return false;}" style="color: #FFFFFF;">교습비 안내</a> · <a href="/privacy/" style="color: #FFFFFF; font-weight: 700;">개인정보처리방침</a></p>
+</div>
+</div>
+</footer>
+</div>
+
+<script src="/js/timetable-data.js"></script>
+<script src="/js/member.js"></script>
+</body>
+</html>

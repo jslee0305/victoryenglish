@@ -20,3 +20,15 @@
 - `index.html` 첫 화면(시간표). 시간표 표는 `js/timetable.js`가 `timetable-data.js`를 읽어 그립니다.
 - `assets/` 로고, 파비콘, 공유 미리보기 이미지(og.png)
 - `404.html`, `robots.txt`, `sitemap.xml`
+
+## 회원가입·수강신청 (2026-12 추가)
+| 무엇 | 어디 |
+|---|---|
+| 서버(가입·로그인·신청·관리자) | `src/worker.js` |
+| 화면 | `public/join/` 회원가입, `public/login/` 로그인, `public/apply/` 수강신청, `public/admin/` 관리자, `public/privacy/` 개인정보처리방침 |
+| 화면 동작 | `public/js/member.js`, `public/js/admin.js` |
+| 신청 가능한 반 목록 | 시간표 데이터(`public/js/timetable-data.js`)를 그대로 씀. '정원마감' 반은 빠짐 |
+| 데이터베이스 | Cloudflare D1 `victory-db` (표는 서버가 처음 요청 때 자동 생성) |
+| 관리자 비밀번호 | Cloudflare Worker 설정 → 변수 및 비밀 → `ADMIN_PASSWORD` (비밀) |
+
+로컬 확인: `.dev.vars`에 `ADMIN_PASSWORD=...` 넣고 `npx wrangler dev`.

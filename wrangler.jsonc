@@ -1,9 +1,16 @@
 {
-  // Cloudflare 배포 설정. 사이트 파일은 public/ 폴더에 있습니다.
+  // Cloudflare 배포 설정. 사이트 파일은 public/ 폴더, 회원·수강신청 서버는 src/worker.js 입니다.
   "name": "victoryenglish",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // 회원·신청 데이터베이스 (Cloudflare D1). 처음 배포할 때 Cloudflare가 자동으로 만듭니다.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "victory-db" }
+  ]
 }

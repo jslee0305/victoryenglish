@@ -100,7 +100,52 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2C46D;outline-offset:2p
 .mm-big{font-size:23px!important;line-height:1.45!important}
 .mm-bigbox{padding:22px 20px!important}
 }
-/* 클래스업 앱 메뉴: 휴대폰에서는 맨 아래 한 줄 전체 */
+/* 수강신청 메뉴: 휴대폰에서는 맨 아래 한 줄 전체 */
 @media (max-width: 640px){
 .m-gnav a.m-apply{grid-column:1/-1;background:#F2C46D;color:#4A1220!important;font-weight:900;order:99}
+}
+
+/* ===== 회원가입·로그인·수강신청·관리자 ===== */
+.mb-card{max-width:640px;margin:0 auto;background:#FFFFFF;border-top:4px solid #6E1A2B;border-radius:16px;padding:32px 28px;font-size:16px;line-height:1.7}
+.mb-card.mb-wide{max-width:1200px}
+.mb-form h2,.mb-h2,.mb-doc h2{margin:28px 0 12px;font-size:20px;color:#6E1A2B}
+.mb-form h2:first-child{margin-top:0}
+.mb-form label{display:block;margin:0 0 14px;font-weight:700;font-size:15px}
+.mb-form input:not([type=checkbox]),.mb-form select,.mb-form textarea,#ad-filter,.ad-t select,.ad-t input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border:1px solid #D8CCCF;border-radius:10px;font:inherit;font-weight:400;background:#FFF}
+.mb-form input:focus,.mb-form select:focus,.mb-form textarea:focus{outline:2px solid #6E1A2B;border-color:#6E1A2B}
+.mb-row{display:flex;gap:12px}.mb-row>label{flex:1}
+.mb-small{font-size:13px;color:#7A6A6D;font-weight:400}
+.mb-agree{background:#F7F2F3;border-radius:12px;padding:16px 18px;margin:20px 0 8px;font-size:14px}
+.mb-agree-t{margin:0 0 6px;font-weight:700;color:#6E1A2B}.mb-agree ul{margin:0 0 8px;padding-left:18px}
+.mb-check{display:flex!important;align-items:center;gap:8px;margin:10px 0 0!important;font-size:15px}
+.mb-check input{width:20px;height:20px;accent-color:#6E1A2B}
+.mb-msg{min-height:1.4em;margin:8px 0;color:#C0392B;font-weight:700;font-size:15px}.mb-msg.ok{color:#2E7D5B}
+.mb-btn{display:inline-block;padding:14px 28px;border:0;border-radius:12px;background:#6E1A2B;color:#FFF!important;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mb-form .mb-btn{width:100%}.mb-btn:disabled{opacity:.5}
+.mb-btn-line{background:#FFF;color:#6E1A2B!important;box-shadow:inset 0 0 0 2px #6E1A2B}
+.mb-btn-sm{padding:9px 16px;font-size:14px}
+.mb-alt{text-align:center;margin:16px 0 0;font-size:15px}.mb-card a{color:#6E1A2B}
+.mb-link{background:none;border:0;padding:0;color:#7A6A6D;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.mb-hello{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #EEE4E6;font-weight:700}
+.mb-app{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEE4E6;font-size:15px}
+.mb-st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:#EEE4E6;color:#6E1A2B;white-space:nowrap}
+.mb-st-청구{background:#FFF1D6;color:#8A5A00}.mb-st-확정{background:#DFF2E8;color:#2E7D5B}.mb-st-취소{background:#EEE;color:#888}
+.mb-withdraw{margin-top:36px;font-size:14px;color:#7A6A6D}.mb-withdraw summary{cursor:pointer}
+.mb-doc{font-size:15px}.mb-doc table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.mb-doc th,.mb-doc td{border:1px solid #E2D6D9;padding:8px 10px;text-align:left;vertical-align:top}.mb-doc th{background:#F7F2F3}
+.ad-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ad-bar #ad-filter{display:inline-block;width:auto;margin:0;padding:8px 10px}
+.ad-tab{border:0;background:#F1EAEC;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;color:#6E1A2B}
+.ad-tab.on{background:#6E1A2B;color:#FFF}
+.ad-wrap{overflow-x:auto}
+.ad-t{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+.ad-t th{background:#F7F2F3;text-align:left;padding:10px;white-space:nowrap}
+.ad-t td{border-top:1px solid #EEE4E6;padding:10px;vertical-align:top}
+.ad-t select,.ad-t input{margin:0;padding:7px 9px;min-width:90px}
+.ad-t select.saved{outline:2px solid #2E7D5B}
+.ad-memo{max-width:220px;white-space:pre-wrap}
+.ad-t a{white-space:nowrap}
+@media (max-width: 640px){
+.mb-card{padding:24px 18px}.mb-row{flex-direction:column;gap:0}
+.mb-app{flex-direction:column;align-items:flex-start}
 }

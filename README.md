@@ -11,7 +11,7 @@
 | 고등부 페이지 | `public/high/index.html` |
 | 학원소개·오시는 길 | `public/about/index.html` |
 | 수강후기 | `public/reviews/index.html` |
-| 교습비등 게시표 (법정 양식 PDF, 맨 아래 링크) | `public/fees/tuition.pdf` 파일을 새 PDF로 교체 |
+| 교습비등 게시표 (맨 아래 링크, 팝업 창) | 새 PDF를 `public/fees/tuition.pdf`로 바꾸고, 150dpi 그림으로 변환해 `public/fees/tuition.jpg` 교체 |
 | 색·모바일 화면 규칙 | `public/css/site.css` |
 
 상단 메뉴와 맨 아래 학원 정보는 각 페이지에 같은 내용이 들어 있으니, 바꿀 때는 모든 `index.html`을 함께 고칩니다.

@@ -1,0 +1,192 @@
+/* 첫 화면 시간표·공지 팝업을 그리는 코드.
+   내용(반, 시간, 개강일, 공지)은 timetable-data.js 에서 고칩니다. 이 파일은 보통 고칠 일이 없습니다. */
+(function () {
+  'use strict';
+  var G = window.TT_GROUPS || [];
+  var TC = window.TT_TEACHER_COLOR || {};
+  var esc = function (v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  var XC = { '마감주의': '#C07A00', '정원마감': '#E0201B', 'New!': '#1F6FD1' };
+  var SUB = { '예비고1': '(현 중3)', '예비고2': '(현 고1)', '예비중1': '(현 초6)', '예비중2': '(현 중1)', '예비중3': '(현 중2)' };
+  var SHORT = { '동덕여고': '동덕', '서문여고': '서문' };
+
+  var B = 'font-size: 17px; font-weight: 900; color: #2A1A1C;';
+  var N = 'font-size: 14px; color: #4A3A3C;';
+  var T = 'font-size: 16px; font-weight: 700; color: #2A1A1C; white-space: pre-line;';
+  var D = 'display: inline-block; border: 1.5px solid #6E1A2B; color: #6E1A2B; font-size: 14px; font-weight: 700; padding: 3px 12px; border-radius: 999px; white-space: nowrap;';
+
+  // '5:00–9:30 (화)' → 시작·끝·요일
+  function RG(str) {
+    var m = String(str).match(/(\d+:\d\d)\s*[–-]\s*(\d+:\d\d)(?:\s*\((.+)\))?/);
+    if (!m) return null;
+    var toM = function (t) { var p = t.split(':').map(Number); return p[0] * 60 + p[1]; };
+    return { a: m[1], b: m[2], A: toM(m[1]), B: toM(m[2]), day: m[3] || '' };
+  }
+  // 고등부 시간 칸: 위는 전체 시간, 아래는 (클리닉 …)
+  function HT(time, cli) {
+    var c = RG(time), k = RG(cli);
+    if (!c) return { top: time, sub: cli ? '(클리닉 ' + cli + ')' : '' };
+    if (!k) return { top: c.a + ' – ' + c.b, sub: '' };
+    if (c.day) return { top: c.day + ' ' + c.a + ' – ' + c.b, sub: '(클리닉 ' + k.day + ' ' + k.a + ' – ' + k.b + ')' };
+    var a = c.A <= k.A ? c.a : k.a, b = c.B >= k.B ? c.b : k.b;
+    return { top: a + ' – ' + b, sub: '(클리닉 ' + k.a + ' – ' + k.b + ')' };
+  }
+
+  function cellHtml(label, text, style, extra) {
+    return '<span role="cell" data-label="' + esc(label) + '" style="text-align: center;"><span style="' + style + '">' + esc(text) + '</span>' + (extra || '') + '</span>';
+  }
+
+  // ---------- 바로가기 메뉴 ----------
+  function renderMenu() {
+    var html = '', last = '';
+    G.forEach(function (g) {
+      if (g.school !== last) {
+        html += '<p class="m-head" style="margin: 14px 8px 6px; padding: 0 4px 6px; font-size: 22px; font-weight: 900; color: #6E1A2B; border-bottom: 2px solid #E2C08A;">' + esc(g.school) + '</p>';
+        last = g.school;
+      }
+      html += '<a href="#tt-' + esc(g.id) + '" style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; color: #2A1A1C; background: #FFFFFF;">' +
+        '<span><span class="m-sch" style="display: none;">' + esc(SHORT[g.school] ? SHORT[g.school] + ' ' : '') + '</span>' + esc(g.grade) + '</span><span aria-hidden="true" style="color: #C9A7AE;">›</span></a>';
+    });
+    return html;
+  }
+
+  // ---------- 시간표 ----------
+  function renderTables() {
+    var schools = [];
+    G.forEach(function (g) {
+      var sc = schools[schools.length - 1];
+      if (!sc || sc.school !== g.school) { sc = { school: g.school, mid: g.school === '중등부', groups: [] }; schools.push(sc); }
+      sc.groups.push(g);
+    });
+
+    return schools.map(function (sc) {
+      var mid = sc.mid;
+      var cols = mid ? '1.2fr 0.9fr 0.8fr 1.7fr 1fr' : '1.5fr 1.1fr 0.7fr 1.7fr 0.8fr 0.9fr';
+      var base = 'display: grid; grid-template-columns: ' + cols + '; align-items: center; gap: 8px; padding: 14px 12px;';
+      var heads = mid ? ['클래스', '선생님', '요일', '시간', '수업수준'] : ['클래스', '선생님', '요일', '시간', '개강일', ''];
+      var kind = mid ? 'mid' : 'high';
+
+      var h = '<div><h2 class="m-gtitle" style="margin: 0 0 14px; font-size: 36px; font-weight: 900; color: #6E1A2B;">' + esc(sc.school) + '</h2>';
+      h += '<div style="overflow-x: auto;"><div role="table" aria-label="' + esc(sc.school) + ' 시간표" class="m-table" style="min-width: 800px; border: 1px solid #E8D6D9; border-radius: 12px; overflow: hidden;">';
+      h += '<div role="row" class="m-thead" style="display: flex; background: #6E1A2B; color: #FFFFFF; font-size: 15px; font-weight: 700;"><span role="columnheader" style="flex: 0 0 116px; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.2);">학년</span>' +
+        '<div class="m-hgrid" data-k="' + kind + '" style="' + base + ' flex: 1; min-width: 0;">' +
+        heads.map(function (x) { return '<span role="columnheader" style="text-align: center;">' + esc(x) + '</span>'; }).join('') + '</div></div>';
+
+      sc.groups.forEach(function (g) {
+        h += '<div id="tt-' + esc(g.id) + '" class="m-sec m-gblk" style="display: flex; scroll-margin-top: 20px; border-top: 2px solid #E2C08A;">';
+        h += '<div class="m-gcell" style="flex: 0 0 116px; background: #FBF3E3; border-right: 1px solid #EFE2C8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 6px; text-align: center;"><b style="font-size: 21px; font-weight: 900; color: #6E1A2B; line-height: 1.2;">' + esc(g.grade) + '</b><span style="font-size: 13px; font-weight: 700; color: #8A6A3C;">' + esc(SUB[g.grade] || '') + '</span></div>';
+        h += '<div style="flex: 1; min-width: 0;">';
+
+        (g.classes || []).forEach(function (r, i) {
+          var rowStyle = base + (i % 2 ? ' background: #FBF6F4;' : ' background: #FFFFFF;') + ' border-top: 1px solid #EFE8E4;';
+          var cells;
+          if (mid) {
+            var top = r.tag ? '<span class="m-xtag" style="display: inline-block; width: 0; overflow: visible; vertical-align: top; transform-origin: left bottom; transform: translate(4px, -9px) rotate(-10deg); font-size: ' + (r.tag === '정원마감' ? '12px' : '11px') + '; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; color: ' + (XC[r.tag] || '#A3273B') + ';">' + esc(r.tag) + '</span>' : '';
+            cells = cellHtml(heads[0], r.name, B, top) +
+              cellHtml(heads[1], r.teacher, 'font-size: 15px; font-weight: 700; color: ' + (TC[r.teacher] || '#2A1A1C') + ';') +
+              cellHtml(heads[2], r.days, D) +
+              cellHtml(heads[3], String(r.time).split(' / ').join('\n'), T) +
+              cellHtml(heads[4], r.level || '–', N);
+          } else {
+            var hs = HT(r.time, r.clinic);
+            var sub = hs.sub ? '<span style="display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: #A3273B; white-space: nowrap;">' + esc(hs.sub) + '</span>' : '';
+            cells = cellHtml(heads[0], r.name, B) +
+              cellHtml(heads[1], r.teacher || '미정', 'font-size: 15px; white-space: nowrap; font-weight: 700; color: ' + (TC[r.teacher] || '#9A8A8C') + ';') +
+              cellHtml(heads[2], r.days, D) +
+              cellHtml(heads[3], hs.top, T, sub) +
+              cellHtml(heads[4], r.start, 'font-size: 15px; font-weight: 700; color: #6E1A2B;');
+            var detId = 'det-' + g.id + '-' + i;
+            cells += '<span role="cell" class="m-btn" style="text-align: center;"><button type="button" class="tt-toggle" aria-expanded="false" aria-controls="' + detId + '">상세보기 ▼</button></span>';
+          }
+          h += '<div role="row" class="m-row" data-k="' + kind + '" style="' + rowStyle + '">' + cells + '</div>';
+
+          if (!mid) {
+            var blocks = (r.detail && r.detail.length ? r.detail : [['수업 안내', '자세한 내용은 학원으로 문의해 주세요.']]).slice();
+            if (g.note) blocks.push(['개별지도', g.note]);
+            h += '<div id="det-' + esc(g.id) + '-' + i + '" hidden style="background: #FBF6F4; border-top: 1px dashed #E2C08A; padding: 18px 20px 20px; flex-direction: column; gap: 14px;">' +
+              blocks.map(function (b) {
+                return '<div><p style="margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #6E1A2B; border-left: 4px solid #6E1A2B; padding-left: 10px;">' + esc(b[0]) + '</p><p style="margin: 0; padding-left: 14px; font-size: 15px; line-height: 1.7; color: #2A1A1C;">' + esc(b[1]) + '</p></div>';
+              }).join('') + '</div>';
+          }
+        });
+        h += '</div></div>';
+      });
+      h += '</div></div>';
+
+      // 중등부 아래 안내·등록 과정
+      if (mid) {
+        var seen = {};
+        sc.groups.forEach(function (g) {
+          if (g.note && !seen[g.note]) { seen[g.note] = 1; h += '<p style="margin: 10px 0 0; background: #FBF6F4; padding: 12px 14px; border-radius: 10px; font-size: 14px; color: #4A3A3C;">※ ' + esc(g.note) + '</p>'; }
+        });
+        var pill = 'display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #FFFFFF; color: #6E1A2B; font-size: 18px; font-weight: 700; white-space: nowrap;';
+        var arrow = '<span aria-hidden="true" style="color: #F2C46D; font-size: 24px; font-weight: 900;">›</span>';
+        h += '<div class="m-reg" style="margin: 14px 0 0; background: #6E1A2B; padding: 24px 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;"><b style="font-size: 22px; font-weight: 900; color: #F2C46D;">등록 과정</b><span style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;">' +
+          ['레벨테스트', '성적 상담', '등록'].map(function (t, i) { return (i ? arrow : '') + '<span style="' + pill + '">' + t + '</span>'; }).join('') + '</span></div>';
+      }
+      return h + '</div>';
+    }).join('');
+  }
+
+  function renderOpening() {
+    return (window.TT_OPENING || []).map(function (o) {
+      var dark = o.style !== 'light';
+      return '<div style="flex: 1 1 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; padding: 20px 16px; border-radius: 14px; text-align: center; ' +
+        (dark ? 'background: #6E1A2B; color: #FFFFFF;' : 'background: #FBF3E3; color: #6E1A2B; border: 1.5px solid #D9B36A;') + '">' +
+        '<span style="font-size: 16px; font-weight: 900; padding: 4px 16px; border-radius: 999px; ' + (dark ? 'background: #F2C46D; color: #4A1220;' : 'background: #6E1A2B; color: #FFFFFF;') + '">' + esc(o.label) + '</span>' +
+        '<span style="font-size: 30px; font-weight: 900; line-height: 1.2;">' + esc(o.text) + '</span></div>';
+    }).join('');
+  }
+
+  // ---------- 공지 팝업 ----------
+  function setupNotice() {
+    var n = window.TT_NOTICE, box = document.getElementById('notice');
+    if (!n || !n.show || !box) return;
+    var key = 'notice-hide-' + n.id;
+    try { if (localStorage.getItem(key) === new Date().toDateString()) return; } catch (e) {}
+    document.getElementById('notice-title').textContent = n.title;
+    document.getElementById('notice-items').innerHTML = (n.items || []).map(function (it) {
+      return '<p style="margin: 0;"><b style="color: #6E1A2B;">' + esc(it.head) + '</b><br>' + esc(it.text) + '</p>';
+    }).join('');
+    box.hidden = false;
+    var close = function () { box.hidden = true; };
+    document.getElementById('notice-close').onclick = close;
+    document.getElementById('notice-today').onclick = function () {
+      try { localStorage.setItem(key, new Date().toDateString()); } catch (e) {}
+      close();
+    };
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  function init() {
+    var t = document.getElementById('tt-title'); if (t && window.TT_TITLE) t.textContent = window.TT_TITLE;
+    var m = document.getElementById('tt-menu'); if (m) m.insertAdjacentHTML('beforeend', renderMenu());
+    var o = document.getElementById('tt-opening'); if (o) o.innerHTML = renderOpening();
+    var b = document.getElementById('tt-body'); if (b) b.innerHTML = renderTables();
+
+    // 상세보기: 한 번에 하나만 열림
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.tt-toggle');
+      if (!btn) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.tt-toggle[aria-expanded="true"]').forEach(function (x) {
+        x.setAttribute('aria-expanded', 'false'); x.textContent = '상세보기 ▼';
+        document.getElementById(x.getAttribute('aria-controls')).hidden = true;
+      });
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true'); btn.textContent = '닫기 ▲';
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+
+    // 다른 페이지에서 #tt-… 로 들어온 경우, 그려진 뒤 위치로 이동
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+    setupNotice();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

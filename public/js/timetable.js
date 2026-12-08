@@ -141,7 +141,7 @@
     var dark = o.style !== 'light';
     return '<div class="m-open" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 16px; margin: 0 0 28px; border-radius: 14px; text-align: center; ' +
       (dark ? 'background: #6E1A2B; color: #FFFFFF;' : 'background: #FBF3E3; color: #6E1A2B; border: 1.5px solid #D9B36A;') + '">' +
-      '<h2 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.3;">' + esc(o.title) + '</h2>' +
+      '<h2 style="margin: 0; font-size: 39px; font-weight: 900; line-height: 1.3;">' + esc(o.title) + '</h2>' +
       '<span style="font-size: 18px; font-weight: 900; padding: 6px 18px; border-radius: 999px; ' + (dark ? 'background: #F2C46D; color: #4A1220;' : 'background: #6E1A2B; color: #FFFFFF;') + '">' + esc(o.open) + '</span></div>';
   }
 

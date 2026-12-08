@@ -99,3 +99,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2C46D;outline-offset:2p
 .mm-big{font-size:23px!important;line-height:1.45!important}
 .mm-bigbox{padding:22px 20px!important}
 }
+/* ---- 교습비 안내 ---- */
+@media (max-width: 640px){
+.fee-t{font-size:13px!important}
+.fee-t th,.fee-t td{padding:8px 5px!important;white-space:normal!important;word-break:keep-all}
+.fee-t thead th{font-size:12px!important}
+}

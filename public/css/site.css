@@ -18,7 +18,8 @@ a{color:#6E1A2B}a:hover{color:#4A1220}
 .m-gtitle{font-size:28px!important}
 .m-panel{padding:20px 14px!important}
 .m-panel h1{font-size:22px!important}
-.m-open span:last-child{font-size:24px!important}
+.m-open h2{font-size:22px!important}
+.m-open span{font-size:15px!important}
 .m-sec{scroll-margin-top:70px!important}
 .m-table{min-width:0!important}
 .m-gblk{flex-direction:column!important}

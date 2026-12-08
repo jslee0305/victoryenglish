@@ -4,13 +4,12 @@
    - 순서대로 화면에 나옵니다 (동덕여고 → 서문여고 → 중등부).
    ============================================================= */
 
-// 시간표 제목
-window.TT_TITLE = '2027 겨울학기 시간표';
-
-// 제목 아래 개강일 큰 박스 (style: 'dark' = 버건디, 'light' = 밝은색)
-window.TT_OPENING = [
-  { label: '고등부', text: '1/3(일) 순차 개강', style: 'dark' },
-  { label: '중등부', text: '12/16(수) 순차 개강', style: 'light' }
+// 시간표 묶음별 제목과 개강일 (월별로 바뀌면 여기만 고치면 됩니다)
+//   first: 이 묶음이 시작되는 학교/구분 이름 (TT_GROUPS 의 school 값)
+//   style: 'dark' = 버건디 박스, 'light' = 밝은색 박스
+window.TT_SECTIONS = [
+  { first: '동덕여고', title: '서문여고 동덕여고 Pre내신 시간표', open: '1/3(일) 순차 개강', style: 'dark' },
+  { first: '중등부', title: '중등부 12월 시간표', open: '12/16(수) 순차 개강', style: 'light' }
 ];
 
 // 첫 화면 공지 팝업 (show: false 로 바꾸면 팝업이 안 뜹니다)

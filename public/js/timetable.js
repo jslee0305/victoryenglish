@@ -70,7 +70,10 @@
       var heads = mid ? ['클래스', '선생님', '요일', '시간', '수업수준'] : ['클래스', '선생님', '요일', '시간', '개강일', ''];
       var kind = mid ? 'mid' : 'high';
 
-      var h = '<div><h2 class="m-gtitle" style="margin: 0 0 14px; font-size: 36px; font-weight: 900; color: #6E1A2B;">' + esc(sc.school) + '</h2>';
+      var sec = (window.TT_SECTIONS || []).filter(function (x) { return x.first === sc.school; })[0];
+      var h = '<div>' + (sec ? renderSection(sec) : '');
+      // 묶음 제목이 학교 이름을 이미 담고 있으면(중등부) 학교 제목은 생략
+      if (!(sec && sec.title.indexOf(sc.school) === 0)) h += '<h2 class="m-gtitle" style="margin: 0 0 14px; font-size: 36px; font-weight: 900; color: #6E1A2B;">' + esc(sc.school) + '</h2>';
       h += '<div style="overflow-x: auto;"><div role="table" aria-label="' + esc(sc.school) + ' 시간표" class="m-table" style="min-width: 800px; border: 1px solid #E8D6D9; border-radius: 12px; overflow: hidden;">';
       h += '<div role="row" class="m-thead" style="display: flex; background: #6E1A2B; color: #FFFFFF; font-size: 15px; font-weight: 700;"><span role="columnheader" style="flex: 0 0 116px; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.2);">학년</span>' +
         '<div class="m-hgrid" data-k="' + kind + '" style="' + base + ' flex: 1; min-width: 0;">' +
@@ -132,14 +135,13 @@
     }).join('');
   }
 
-  function renderOpening() {
-    return (window.TT_OPENING || []).map(function (o) {
-      var dark = o.style !== 'light';
-      return '<div style="flex: 1 1 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; padding: 20px 16px; border-radius: 14px; text-align: center; ' +
-        (dark ? 'background: #6E1A2B; color: #FFFFFF;' : 'background: #FBF3E3; color: #6E1A2B; border: 1.5px solid #D9B36A;') + '">' +
-        '<span style="font-size: 16px; font-weight: 900; padding: 4px 16px; border-radius: 999px; ' + (dark ? 'background: #F2C46D; color: #4A1220;' : 'background: #6E1A2B; color: #FFFFFF;') + '">' + esc(o.label) + '</span>' +
-        '<span style="font-size: 30px; font-weight: 900; line-height: 1.2;">' + esc(o.text) + '</span></div>';
-    }).join('');
+  // 묶음 제목 박스: 위에 제목, 아래 개강일
+  function renderSection(o) {
+    var dark = o.style !== 'light';
+    return '<div class="m-open" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 16px; margin: 0 0 28px; border-radius: 14px; text-align: center; ' +
+      (dark ? 'background: #6E1A2B; color: #FFFFFF;' : 'background: #FBF3E3; color: #6E1A2B; border: 1.5px solid #D9B36A;') + '">' +
+      '<h2 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.3;">' + esc(o.title) + '</h2>' +
+      '<span style="font-size: 18px; font-weight: 900; padding: 6px 18px; border-radius: 999px; ' + (dark ? 'background: #F2C46D; color: #4A1220;' : 'background: #6E1A2B; color: #FFFFFF;') + '">' + esc(o.open) + '</span></div>';
   }
 
   // ---------- 공지 팝업 ----------
@@ -164,9 +166,7 @@
   }
 
   function init() {
-    var t = document.getElementById('tt-title'); if (t && window.TT_TITLE) t.textContent = window.TT_TITLE;
     var m = document.getElementById('tt-menu'); if (m) m.insertAdjacentHTML('beforeend', renderMenu());
-    var o = document.getElementById('tt-opening'); if (o) o.innerHTML = renderOpening();
     var b = document.getElementById('tt-body'); if (b) b.innerHTML = renderTables();
 
     // 상세보기: 한 번에 하나만 열림

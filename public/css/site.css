@@ -100,3 +100,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2C46D;outline-offset:2p
 .mm-big{font-size:23px!important;line-height:1.45!important}
 .mm-bigbox{padding:22px 20px!important}
 }
+/* 수강신청(클래스업) 메뉴: 휴대폰에서는 맨 아래 한 줄 전체 */
+@media (max-width: 640px){
+.m-gnav a.m-apply{grid-column:1/-1;background:#F2C46D;color:#4A1220!important;font-weight:900;order:99}
+}

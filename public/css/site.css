@@ -100,3 +100,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2C46D;outline-offset:2p
 .mm-big{font-size:23px!important;line-height:1.45!important}
 .mm-bigbox{padding:22px 20px!important}
 }
+
+/* 휴대폰에서만 줄바꿈 */
+br.m-only{display:none}
+@media (max-width: 640px){br.m-only{display:inline}}

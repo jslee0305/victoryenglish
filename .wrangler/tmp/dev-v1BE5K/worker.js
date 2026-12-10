@@ -2,25 +2,23 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
 // src/worker.js
-var SESSION_DAYS = 30;
 var ADMIN_HOURS = 12;
-var STATUSES = ["\uC2E0\uCCAD", "\uCCAD\uAD6C", "\uD655\uC815", "\uCDE8\uC18C"];
+var PAGE_NAMES = {
+  "/": "\uCCAB \uD654\uBA74(\uC2DC\uAC04\uD45C)",
+  "/about/": "\uD559\uC6D0\uC18C\uAC1C",
+  "/middle/": "\uC911\uB4F1\uBD80",
+  "/high/": "\uACE0\uB4F1\uBD80",
+  "/reviews/": "\uC218\uAC15\uD6C4\uAE30",
+  "/404.html": "\uC5C6\uB294 \uD398\uC774\uC9C0"
+};
 var SCHEMA = [
-  `CREATE TABLE IF NOT EXISTS members (
-     id INTEGER PRIMARY KEY AUTOINCREMENT,
-     parent_name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE,
-     pw_hash TEXT NOT NULL, pw_salt TEXT NOT NULL,
-     child_name TEXT NOT NULL, school TEXT NOT NULL, grade TEXT NOT NULL,
-     agreed_at TEXT NOT NULL, created_at TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS sessions (
-     token TEXT PRIMARY KEY, member_id INTEGER NOT NULL, role TEXT NOT NULL, expires_at TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS applications (
-     id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL,
-     student_name TEXT NOT NULL, school TEXT NOT NULL, grade TEXT NOT NULL,
-     group_id TEXT NOT NULL, class_label TEXT NOT NULL, memo TEXT NOT NULL DEFAULT '',
-     status TEXT NOT NULL DEFAULT '\uC2E0\uCCAD', admin_note TEXT NOT NULL DEFAULT '',
-     created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS login_fail (key TEXT PRIMARY KEY, count INTEGER NOT NULL, until TEXT NOT NULL)`
+  `CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, member_id INTEGER NOT NULL, role TEXT NOT NULL, expires_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS login_fail (key TEXT PRIMARY KEY, count INTEGER NOT NULL, until TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS stat_pages (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, path))`,
+  `CREATE TABLE IF NOT EXISTS stat_days (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0, visitors INTEGER NOT NULL DEFAULT 0, mobile INTEGER NOT NULL DEFAULT 0, pc INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS stat_refs (day TEXT NOT NULL, source TEXT NOT NULL, visits INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, source))`,
+  `CREATE TABLE IF NOT EXISTS stat_seen (day TEXT NOT NULL, hash TEXT NOT NULL, PRIMARY KEY (day, hash))`,
+  `CREATE TABLE IF NOT EXISTS stat_salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL)`
 ];
 var schemaReady = false;
 async function ensureSchema(db) {
@@ -39,6 +37,14 @@ function randomHex(n) {
   return hex(a);
 }
 __name(randomHex, "randomHex");
+function kstDay(offsetDays = 0) {
+  return new Date(Date.now() + 9 * 36e5 - offsetDays * 864e5).toISOString().slice(0, 10);
+}
+__name(kstDay, "kstDay");
+async function sha256(s) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+}
+__name(sha256, "sha256");
 async function hashPassword(pw, saltHex) {
   const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
   const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
@@ -54,21 +60,16 @@ function safeEqual(a, b) {
 }
 __name(safeEqual, "safeEqual");
 function json(data, status = 200, headers = {}) {
-  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
+  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...headers } });
 }
 __name(json, "json");
 var err = /* @__PURE__ */ __name((msg, status = 400) => json({ error: msg }, status), "err");
-function cookie(name, value, maxAgeSec) {
-  return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSec}`;
-}
-__name(cookie, "cookie");
+var cookie = /* @__PURE__ */ __name((name, value, maxAgeSec) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSec}`, "cookie");
 function getCookie(req, name) {
   const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + name + "=([^;]+)"));
   return m ? m[1] : null;
 }
 __name(getCookie, "getCookie");
-var clean = /* @__PURE__ */ __name((v, max) => String(v == null ? "" : v).trim().slice(0, max), "clean");
-var normPhone = /* @__PURE__ */ __name((v) => String(v || "").replace(/\D/g, ""), "normPhone");
 async function readBody(req) {
   try {
     return await req.json();
@@ -96,108 +97,58 @@ async function fail(env, key) {
 }
 __name(fail, "fail");
 var clearFail = /* @__PURE__ */ __name((env, key) => env.DB.prepare("DELETE FROM login_fail WHERE key=?").bind(key).run(), "clearFail");
-async function signup(env, req) {
-  const b = await readBody(req);
-  const m = {
-    parent_name: clean(b.parent_name, 30),
-    phone: normPhone(b.phone),
-    password: String(b.password || ""),
-    child_name: clean(b.child_name, 30),
-    school: clean(b.school, 40),
-    grade: clean(b.grade, 20)
-  };
-  if (!m.parent_name || !m.child_name || !m.school || !m.grade) return err("\uBE48 \uCE78\uC744 \uBAA8\uB450 \uCC44\uC6CC \uC8FC\uC138\uC694.");
-  if (!/^01\d{8,9}$/.test(m.phone)) return err("\uD734\uB300\uD3F0 \uBC88\uD638\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
-  if (m.password.length < 6 || m.password.length > 64) return err("\uBE44\uBC00\uBC88\uD638\uB294 6\uC790 \uC774\uC0C1\uC73C\uB85C \uC815\uD574 \uC8FC\uC138\uC694.");
-  if (!b.agree) return err("\uAC1C\uC778\uC815\uBCF4 \uC218\uC9D1\xB7\uC774\uC6A9\uC5D0 \uB3D9\uC758\uD574 \uC8FC\uC138\uC694.");
-  const exists = await env.DB.prepare("SELECT id FROM members WHERE phone=?").bind(m.phone).first();
-  if (exists) return err("\uC774\uBBF8 \uAC00\uC785\uB41C \uD734\uB300\uD3F0 \uBC88\uD638\uC608\uC694. \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694.");
-  const salt = randomHex(16);
-  const hash = await hashPassword(m.password, salt);
-  const t = now();
-  const r = await env.DB.prepare(`INSERT INTO members(parent_name,phone,pw_hash,pw_salt,child_name,school,grade,agreed_at,created_at)
-    VALUES(?,?,?,?,?,?,?,?,?)`).bind(m.parent_name, m.phone, hash, salt, m.child_name, m.school, m.grade, t, t).run();
-  return startSession(env, r.meta.last_row_id, "member");
-}
-__name(signup, "signup");
-async function startSession(env, memberId, role) {
-  const token = randomHex(32);
-  const ms = role === "admin" ? ADMIN_HOURS * 36e5 : SESSION_DAYS * 864e5;
-  await env.DB.prepare("INSERT INTO sessions(token,member_id,role,expires_at) VALUES(?,?,?,?)").bind(token, memberId, role, addMs(ms)).run();
-  return json({ ok: true }, 200, { "set-cookie": cookie(role === "admin" ? "va" : "vs", token, ms / 1e3) });
-}
-__name(startSession, "startSession");
-async function login(env, req) {
-  const b = await readBody(req);
-  const phone = normPhone(b.phone);
-  if (await tooMany(env, "m:" + phone)) return err("\uBE44\uBC00\uBC88\uD638\uB97C \uC5EC\uB7EC \uBC88 \uD2C0\uB838\uC5B4\uC694. 10\uBD84 \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.", 429);
-  const m = await env.DB.prepare("SELECT * FROM members WHERE phone=?").bind(phone).first();
-  if (!m || !safeEqual(await hashPassword(String(b.password || ""), m.pw_salt), m.pw_hash)) {
-    await fail(env, "m:" + phone);
-    return err("\uD734\uB300\uD3F0 \uBC88\uD638\uB098 \uBE44\uBC00\uBC88\uD638\uAC00 \uB9DE\uC9C0 \uC54A\uC544\uC694.", 401);
+function sourceOf(ref, host) {
+  if (!ref) return "\uC9C1\uC811 \uBC29\uBB38";
+  let h;
+  try {
+    h = new URL(ref).hostname;
+  } catch {
+    return "\uAE30\uD0C0";
   }
-  await clearFail(env, "m:" + phone);
-  return startSession(env, m.id, "member");
+  if (h === host || h.endsWith("." + host) || h === "victoryenglish.kr" || h === "www.victoryenglish.kr") return null;
+  if (/blog\.naver/.test(h)) return "\uB124\uC774\uBC84 \uBE14\uB85C\uADF8";
+  if (/naver/.test(h)) return "\uB124\uC774\uBC84";
+  if (/google/.test(h)) return "\uAD6C\uAE00";
+  if (/daum|kakao/.test(h)) return "\uB2E4\uC74C\xB7\uCE74\uCE74\uC624";
+  if (/instagram/.test(h)) return "\uC778\uC2A4\uD0C0\uADF8\uB7A8";
+  if (/bing/.test(h)) return "\uBE59";
+  return h.replace(/^www\./, "").slice(0, 60);
 }
-__name(login, "login");
-async function logout(env, req, role) {
-  const s = await session(env, req, role);
-  if (s) await env.DB.prepare("DELETE FROM sessions WHERE token=?").bind(s.token).run();
-  return json({ ok: true }, 200, { "set-cookie": cookie(role === "admin" ? "va" : "vs", "", 0) });
-}
-__name(logout, "logout");
-async function me(env, req) {
-  const s = await session(env, req, "member");
-  if (!s) return json({ member: null });
-  const m = await env.DB.prepare("SELECT id,parent_name,phone,child_name,school,grade FROM members WHERE id=?").bind(s.memberId).first();
-  const apps = await env.DB.prepare("SELECT id,student_name,school,grade,group_id,class_label,memo,status,created_at FROM applications WHERE member_id=? ORDER BY id DESC").bind(s.memberId).all();
-  return json({ member: m, applications: apps.results });
-}
-__name(me, "me");
-async function apply(env, req) {
-  const s = await session(env, req, "member");
-  if (!s) return err("\uB85C\uADF8\uC778\uC774 \uD544\uC694\uD574\uC694.", 401);
+__name(sourceOf, "sourceOf");
+async function hit(env, req, ctx) {
   const b = await readBody(req);
-  const a = {
-    student_name: clean(b.student_name, 30),
-    school: clean(b.school, 40),
-    grade: clean(b.grade, 20),
-    group_id: clean(b.group_id, 20),
-    class_label: clean(b.class_label, 120),
-    memo: clean(b.memo, 500)
-  };
-  if (!a.student_name || !a.school || !a.grade || !a.group_id || !a.class_label) return err("\uD559\uC0DD \uC815\uBCF4\uC640 \uC2E0\uCCAD\uD560 \uBC18\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
-  const dup = await env.DB.prepare("SELECT id FROM applications WHERE member_id=? AND student_name=? AND class_label=? AND status!='\uCDE8\uC18C'").bind(s.memberId, a.student_name, a.class_label).first();
-  if (dup) return err("\uC774\uBBF8 \uC2E0\uCCAD\uD55C \uBC18\uC774\uC5D0\uC694.");
-  const t = now();
-  await env.DB.prepare(`INSERT INTO applications(member_id,student_name,school,grade,group_id,class_label,memo,created_at,updated_at)
-    VALUES(?,?,?,?,?,?,?,?,?)`).bind(s.memberId, a.student_name, a.school, a.grade, a.group_id, a.class_label, a.memo, t, t).run();
-  return json({ ok: true });
+  let path = String(b.p || "/").slice(0, 100);
+  if (!/^\/[\w\-\/.]*$/.test(path)) return new Response(null, { status: 204 });
+  if (path !== "/" && !path.endsWith("/") && !path.endsWith(".html")) path += "/";
+  const ua = req.headers.get("user-agent") || "";
+  if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return new Response(null, { status: 204 });
+  if (await session(env, req, "admin")) return new Response(null, { status: 204 });
+  const day = kstDay();
+  const mobile = /Mobi|Android|iPhone|iPad/i.test(ua) ? 1 : 0;
+  let saltRow = await env.DB.prepare("SELECT salt FROM stat_salt WHERE day=?").bind(day).first();
+  if (!saltRow) {
+    await env.DB.prepare("INSERT OR IGNORE INTO stat_salt(day,salt) VALUES(?,?)").bind(day, randomHex(16)).run();
+    saltRow = await env.DB.prepare("SELECT salt FROM stat_salt WHERE day=?").bind(day).first();
+  }
+  const ip = req.headers.get("cf-connecting-ip") || "";
+  const hash = (await sha256(saltRow.salt + "|" + ip + "|" + ua)).slice(0, 24);
+  const seen = await env.DB.prepare("INSERT OR IGNORE INTO stat_seen(day,hash) VALUES(?,?)").bind(day, hash).run();
+  const isNew = seen.meta.changes ? 1 : 0;
+  const src = sourceOf(b.r, new URL(req.url).hostname);
+  const stmts = [
+    env.DB.prepare("INSERT INTO stat_pages(day,path,views) VALUES(?,?,1) ON CONFLICT(day,path) DO UPDATE SET views=views+1").bind(day, path),
+    env.DB.prepare(`INSERT INTO stat_days(day,views,visitors,mobile,pc) VALUES(?,1,?,?,?)
+      ON CONFLICT(day) DO UPDATE SET views=views+1, visitors=visitors+excluded.visitors, mobile=mobile+excluded.mobile, pc=pc+excluded.pc`).bind(day, isNew, isNew && mobile ? 1 : 0, isNew && !mobile ? 1 : 0)
+  ];
+  if (src) stmts.push(env.DB.prepare("INSERT INTO stat_refs(day,source,visits) VALUES(?,?,1) ON CONFLICT(day,source) DO UPDATE SET visits=visits+1").bind(day, src));
+  await env.DB.batch(stmts);
+  ctx.waitUntil(env.DB.batch([
+    env.DB.prepare("DELETE FROM stat_seen WHERE day<?").bind(kstDay(2)),
+    env.DB.prepare("DELETE FROM stat_salt WHERE day<?").bind(kstDay(2))
+  ]));
+  return new Response(null, { status: 204 });
 }
-__name(apply, "apply");
-async function cancelApply(env, req) {
-  const s = await session(env, req, "member");
-  if (!s) return err("\uB85C\uADF8\uC778\uC774 \uD544\uC694\uD574\uC694.", 401);
-  const b = await readBody(req);
-  const r = await env.DB.prepare("UPDATE applications SET status='\uCDE8\uC18C', updated_at=? WHERE id=? AND member_id=? AND status='\uC2E0\uCCAD'").bind(now(), Number(b.id) || 0, s.memberId).run();
-  if (!r.meta.changes) return err("\uC774\uBBF8 \uCC98\uB9AC \uC911\uC778 \uC2E0\uCCAD\uC740 \uD559\uC6D0\uC73C\uB85C \uC5F0\uB77D\uD574 \uC8FC\uC138\uC694.");
-  return json({ ok: true });
-}
-__name(cancelApply, "cancelApply");
-async function withdraw(env, req) {
-  const s = await session(env, req, "member");
-  if (!s) return err("\uB85C\uADF8\uC778\uC774 \uD544\uC694\uD574\uC694.", 401);
-  const b = await readBody(req);
-  const m = await env.DB.prepare("SELECT * FROM members WHERE id=?").bind(s.memberId).first();
-  if (!m || !safeEqual(await hashPassword(String(b.password || ""), m.pw_salt), m.pw_hash)) return err("\uBE44\uBC00\uBC88\uD638\uAC00 \uB9DE\uC9C0 \uC54A\uC544\uC694.", 401);
-  await env.DB.batch([
-    env.DB.prepare("DELETE FROM applications WHERE member_id=?").bind(m.id),
-    env.DB.prepare("DELETE FROM sessions WHERE member_id=? AND role=?").bind(m.id, "member"),
-    env.DB.prepare("DELETE FROM members WHERE id=?").bind(m.id)
-  ]);
-  return json({ ok: true }, 200, { "set-cookie": cookie("vs", "", 0) });
-}
-__name(withdraw, "withdraw");
+__name(hit, "hit");
 async function adminLogin(env, req) {
   if (!env.ADMIN_PASSWORD) return err("\uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638(ADMIN_PASSWORD)\uAC00 \uC544\uC9C1 \uC124\uC815\uB418\uC9C0 \uC54A\uC558\uC5B4\uC694.", 500);
   if (await tooMany(env, "admin")) return err("\uBE44\uBC00\uBC88\uD638\uB97C \uC5EC\uB7EC \uBC88 \uD2C0\uB838\uC5B4\uC694. 10\uBD84 \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.", 429);
@@ -208,39 +159,46 @@ async function adminLogin(env, req) {
     return err("\uBE44\uBC00\uBC88\uD638\uAC00 \uB9DE\uC9C0 \uC54A\uC544\uC694.", 401);
   }
   await clearFail(env, "admin");
-  return startSession(env, 0, "admin");
+  const token = randomHex(32), ms = ADMIN_HOURS * 36e5;
+  await env.DB.prepare("INSERT INTO sessions(token,member_id,role,expires_at) VALUES(?,?,?,?)").bind(token, 0, "admin", addMs(ms)).run();
+  return json({ ok: true }, 200, { "set-cookie": cookie("va", token, ms / 1e3) });
 }
 __name(adminLogin, "adminLogin");
-async function adminList(env, req) {
-  if (!await session(env, req, "admin")) return err("\uAD00\uB9AC\uC790 \uB85C\uADF8\uC778\uC774 \uD544\uC694\uD574\uC694.", 401);
-  const apps = await env.DB.prepare(`SELECT a.*, m.parent_name, m.phone FROM applications a JOIN members m ON m.id=a.member_id ORDER BY a.id DESC`).all();
-  const members = await env.DB.prepare("SELECT id,parent_name,phone,child_name,school,grade,created_at FROM members ORDER BY id DESC").all();
-  return json({ applications: apps.results, members: members.results, statuses: STATUSES });
+async function adminLogout(env, req) {
+  const s = await session(env, req, "admin");
+  if (s) await env.DB.prepare("DELETE FROM sessions WHERE token=?").bind(s.token).run();
+  return json({ ok: true }, 200, { "set-cookie": cookie("va", "", 0) });
 }
-__name(adminList, "adminList");
-async function adminUpdate(env, req) {
+__name(adminLogout, "adminLogout");
+async function adminStats(env, req) {
   if (!await session(env, req, "admin")) return err("\uAD00\uB9AC\uC790 \uB85C\uADF8\uC778\uC774 \uD544\uC694\uD574\uC694.", 401);
-  const b = await readBody(req);
-  if (!STATUSES.includes(b.status)) return err("\uC0C1\uD0DC \uAC12\uC774 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC544\uC694.");
-  await env.DB.prepare("UPDATE applications SET status=?, admin_note=?, updated_at=? WHERE id=?").bind(b.status, clean(b.admin_note, 300), now(), Number(b.id) || 0).run();
-  return json({ ok: true });
+  const url = new URL(req.url);
+  const days = Math.min(Math.max(parseInt(url.searchParams.get("days")) || 30, 1), 365);
+  const from = kstDay(days - 1);
+  const [daily, pages, refs, total] = await env.DB.batch([
+    env.DB.prepare("SELECT * FROM stat_days WHERE day>=? ORDER BY day").bind(from),
+    env.DB.prepare("SELECT path, SUM(views) views FROM stat_pages WHERE day>=? GROUP BY path ORDER BY views DESC").bind(from),
+    env.DB.prepare("SELECT source, SUM(visits) visits FROM stat_refs WHERE day>=? GROUP BY source ORDER BY visits DESC LIMIT 15").bind(from),
+    env.DB.prepare("SELECT SUM(views) views, SUM(visitors) visitors, MIN(day) since FROM stat_days")
+  ]);
+  return json({
+    today: kstDay(),
+    from,
+    daily: daily.results,
+    pages: pages.results.map((p) => ({ ...p, name: PAGE_NAMES[p.path] || p.path })),
+    refs: refs.results,
+    total: total.results[0]
+  });
 }
-__name(adminUpdate, "adminUpdate");
+__name(adminStats, "adminStats");
 var ROUTES = {
-  "POST /api/signup": signup,
-  "POST /api/login": login,
-  "POST /api/logout": /* @__PURE__ */ __name((e, r) => logout(e, r, "member"), "POST /api/logout"),
-  "GET /api/me": me,
-  "POST /api/apply": apply,
-  "POST /api/apply/cancel": cancelApply,
-  "POST /api/withdraw": withdraw,
+  "POST /api/hit": hit,
   "POST /api/admin/login": adminLogin,
-  "POST /api/admin/logout": /* @__PURE__ */ __name((e, r) => logout(e, r, "admin"), "POST /api/admin/logout"),
-  "GET /api/admin/list": adminList,
-  "POST /api/admin/update": adminUpdate
+  "POST /api/admin/logout": adminLogout,
+  "GET /api/admin/stats": adminStats
 };
 var worker_default = {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     const fn = ROUTES[req.method + " " + url.pathname];
@@ -249,9 +207,10 @@ var worker_default = {
     if (req.method === "POST" && origin && new URL(origin).host !== url.host) return err("\uD5C8\uC6A9\uB418\uC9C0 \uC54A\uC740 \uC694\uCCAD\uC774\uC5D0\uC694.", 403);
     try {
       await ensureSchema(env.DB);
-      return await fn(env, req);
+      return await fn(env, req, ctx);
     } catch (e) {
       console.error(e);
+      if (url.pathname === "/api/hit") return new Response(null, { status: 204 });
       return err("\uC7A0\uC2DC \uBB38\uC81C\uAC00 \uC0DD\uACBC\uC5B4\uC694. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.", 500);
     }
   }
@@ -304,7 +263,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-yzWGOF/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-xzEKus/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -336,7 +295,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-yzWGOF/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-xzEKus/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

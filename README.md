@@ -20,3 +20,14 @@
 - `index.html` 첫 화면(시간표). 시간표 표는 `js/timetable.js`가 `timetable-data.js`를 읽어 그립니다.
 - `assets/` 로고, 파비콘, 공유 미리보기 이미지(og.png)
 - `404.html`, `robots.txt`, `sitemap.xml`
+
+## 방문자 통계·관리자 (2026-12-10 추가)
+| 무엇 | 어디 |
+|---|---|
+| 서버 | `src/worker.js` (`/api/hit` 방문 기록, `/api/admin/*` 관리자) |
+| 방문 알림 스크립트 | `public/js/hit.js` (새 페이지를 만들면 `</body>` 앞에 넣기) |
+| 관리자 화면 | `public/admin/` (`public/js/admin.js`), 검색 제외(robots.txt, noindex) |
+| 데이터베이스 | Cloudflare D1 `victory-db` (첫 배포 때 자동 생성, 표는 첫 요청 때 자동 생성) |
+| 관리자 비밀번호 | Cloudflare Worker 설정 → Variables and Secrets → `ADMIN_PASSWORD` (Secret) |
+
+로컬 확인: `.dev.vars`에 `ADMIN_PASSWORD=...` 넣고 `npx wrangler dev`.

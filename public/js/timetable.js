@@ -145,25 +145,44 @@
       '<span style="font-size: 18px; font-weight: 900; padding: 6px 18px; border-radius: 999px; ' + (dark ? 'background: #F2C46D; color: #4A1220;' : 'background: #6E1A2B; color: #FFFFFF;') + '">' + esc(o.open) + '</span></div>';
   }
 
-  // ---------- 공지 팝업 ----------
+  // ---------- 첫 화면 팝업 (데이터: TT_POPUPS) ----------
+  function popupHTML(p, i) {
+    var foot = '<div class="pp-foot"><button type="button" data-today="' + i + '">오늘 하루 보지 않기</button><button type="button" data-close="' + i + '">닫기 ✕</button></div>';
+    var btn = p.button ? '<a class="pp-btn" href="' + esc(p.button.href) + '" target="_blank" rel="noopener">' + esc(p.button.text) + '</a>' : '';
+    if (p.type === 'seminar') {
+      return '<div class="pp pp-sem" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-in"><h2>' + p.title + '</h2><p class="pp-sub">' + esc(p.sub || '') + '</p>' +
+        '<div class="pp-date"><b>' + esc(p.date) + '</b><span>' + esc(p.place || '') + '</span></div>' +
+        '<div class="pp-pts">' + (p.points || []).map(function (x, k) { return '<p class="pp-pt"><b>0' + (k + 1) + '</b>' + esc(x.head) + '</p><p class="pp-pd">' + esc(x.text) + '</p>'; }).join('') + '</div></div>' +
+        '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
+    }
+    return '<div class="pp pp-open" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-hero" style="background-image:url(' + esc(p.photo) + ')"><div><p>' + esc(p.kicker || '') + '</p><h2>' + esc(p.title) + '</h2></div></div>' +
+      '<div class="pp-cards">' + (p.items || []).map(function (x) { return '<div class="pp-c"><div><small>' + esc(x.small) + '</small><b>' + esc(x.head) + '</b></div><div class="pp-d">' + esc(x.date) + '<span>' + esc(x.note || '') + '</span></div></div>'; }).join('') + '</div>' +
+      '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
+  }
   function setupNotice() {
-    var n = window.TT_NOTICE, box = document.getElementById('notice');
-    if (!n || !n.show || !box) return;
-    var key = 'notice-hide-' + n.id;
-    try { if (localStorage.getItem(key) === new Date().toDateString()) return; } catch (e) {}
-    document.getElementById('notice-title').textContent = n.title;
-    document.getElementById('notice-items').innerHTML = (n.items || []).map(function (it) {
-      return '<p style="margin: 0;"><b style="color: #6E1A2B;">' + esc(it.head) + '</b><br>' + esc(it.text) + '</p>';
-    }).join('');
+    var box = document.getElementById('popups');
+    if (!box || !window.TT_POPUPS) return;
+    var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    var list = window.TT_POPUPS.filter(function (p) {
+      if (!p.show || (p.until && today > p.until)) return false;
+      try { return localStorage.getItem('popup-hide-' + p.id) !== today; } catch (e) { return true; }
+    });
+    if (!list.length) return;
+    box.innerHTML = '<div class="pp-row">' + list.map(popupHTML).join('') + '</div>';
     box.hidden = false;
-    var close = function () { box.hidden = true; };
-    document.getElementById('notice-close').onclick = close;
-    document.getElementById('notice-today').onclick = function () {
-      try { localStorage.setItem(key, new Date().toDateString()); } catch (e) {}
-      close();
-    };
-    box.addEventListener('click', function (e) { if (e.target === box) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    var left = list.length;
+    function closeOne(i) {
+      var el = box.querySelector('.pp[data-i="' + i + '"]'); if (!el || el.classList.contains('gone')) return;
+      el.classList.add('gone'); left--;
+      if (!left) box.hidden = true;
+    }
+    box.addEventListener('click', function (e) {
+      var t = e.target, i;
+      if ((i = t.getAttribute('data-close')) !== null) closeOne(i);
+      else if ((i = t.getAttribute('data-today')) !== null) { try { localStorage.setItem('popup-hide-' + list[i].id, today); } catch (x) {} closeOne(i); }
+      else if (t === box) { list.forEach(function (_, k) { closeOne(k); }); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') list.forEach(function (_, k) { closeOne(k); }); });
   }
 
   function init() {

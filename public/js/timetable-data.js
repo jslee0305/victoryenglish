@@ -12,16 +12,26 @@ window.TT_SECTIONS = [
   { first: '중등부', title: '중등부 12월 시간표', open: '12/16(수) 순차 개강', style: 'light' }
 ];
 
-// 첫 화면 공지 팝업 (show: false 로 바꾸면 팝업이 안 뜹니다)
-window.TT_NOTICE = {
-  show: true,
-  id: '2027-winter',          // 내용을 바꾸면 id도 바꿔 주세요 ('오늘 하루 보지 않기' 초기화)
-  title: '겨울학기 개강 안내',
-  items: [
-    { head: '고등부 Pre 내신반', text: '1/3(일) 순차 개강' },
-    { head: '중등부 정규반', text: '12/16(수) 순차 개강' }
-  ]
-};
+// 첫 화면 팝업 (여러 개면 컴퓨터에선 나란히, 휴대폰에선 하나씩 차례로 떠요)
+//   show: false 로 바꾸면 안 뜸 / until: 이 날짜(포함)까지만 뜸 / id: 내용 바꾸면 id도 바꾸기('오늘 하루 보지 않기' 초기화)
+//   type 'open'  = 사진 + 개강일 카드형,  type 'seminar' = 버건디 설명회형
+window.TT_POPUPS = [
+  { show: true, id: 'seminar-2026-12-19', until: '2026-12-19', type: 'seminar',
+    title: '예비고1<br>학부모 설명회', sub: '서문여고·동덕여고 내신 1등급 로드맵',
+    date: '12월 19일(토) 오후 1시', place: '빅토리영어학원 2층 고등관',
+    points: [
+      { head: '학교별 심층 분석', text: '학교별 내신 특징 · 기출 유형 분석 · 1등급 전략' },
+      { head: '학원 시스템 안내', text: '자체 제작 자료 · 관리 시스템 · 커리큘럼' }
+    ],
+    button: { text: '설명회 신청하기', href: 'https://forms.gle/e4QUFKxFzqoNjYtc7' } },
+  { show: true, id: '2027-winter-open', type: 'open',
+    photo: '/assets/popup-classroom.jpg', kicker: 'WINTER CLASS', title: '겨울학기 개강 안내',
+    items: [
+      { small: '서문여고·동덕여고', head: '고등부 Pre내신반', date: '1/3(일)', note: '순차 개강' },
+      { small: '예비중1·2·3', head: '중등부 정규반', date: '12/16(수)', note: '순차 개강' }
+    ],
+    button: { text: '레벨테스트 신청', href: 'https://forms.gle/khnWUiebouB6LyhHA' } }
+];
 
 // 선생님 이름 색
 window.TT_TEACHER_COLOR = { '유진T': '#B23A48', '지수T': '#2F5BA8', '지현T': '#8A5A00', '강수정 원장님': '#6E1A2B', '효정T': '#2E7D5B' };

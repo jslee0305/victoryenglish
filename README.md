@@ -31,3 +31,6 @@
 | 관리자 비밀번호 | Cloudflare Worker 설정 → Variables and Secrets → `ADMIN_PASSWORD` (Secret) |
 
 로컬 확인: `.dev.vars`에 `ADMIN_PASSWORD=...` 넣고 `npx wrangler dev`.
+
+## 첫 화면 팝업 (2026-12-11)
+`public/js/timetable-data.js`의 `TT_POPUPS`에서 내용·기간(until)·켜기/끄기(show)를 고침. 개강 안내는 사진+카드형(open), 설명회는 버건디형(seminar). 사진은 `public/assets/popup-classroom.jpg`.

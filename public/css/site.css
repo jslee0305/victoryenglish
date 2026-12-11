@@ -138,3 +138,37 @@ br.m-only{display:none}
 .mb-card{padding:24px 16px}.st-cards{grid-template-columns:1fr}.st-two{grid-template-columns:1fr}
 .st-chart .st-cd{display:none}.st-bar{grid-template-columns:96px 1fr 40px}
 }
+
+/* ===== 첫 화면 팝업 (js/timetable.js · 데이터 js/timetable-data.js 의 TT_POPUPS) ===== */
+.pp-wrap{position:fixed;inset:0;background:rgba(42,26,28,.55);z-index:50;overflow-y:auto;padding:90px 16px 24px}
+.pp-wrap[hidden]{display:none}
+.pp-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px}
+.pp{width:100%;max-width:400px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3);font-family:'Noto Sans KR',system-ui,sans-serif}
+.pp.gone{display:none}
+.pp-foot{display:flex;justify-content:space-between;background:#2A1A1C}
+.pp-foot button{background:none;border:0;color:#ddd;font:inherit;font-size:14px;padding:13px 18px;cursor:pointer}
+.pp-btns{padding:0 22px 22px}
+.pp-btn{display:block;text-align:center;padding:13px 0;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;background:#F2C46D;color:#4A1220!important}
+.pp-hero{height:200px;background:center 60%/cover;position:relative}
+.pp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,18,32,.25),rgba(74,18,32,.92))}
+.pp-hero div{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#fff;z-index:1}
+.pp-hero p{margin:0;color:#F2C46D;font-weight:700;letter-spacing:3px;font-size:13px}.pp-hero h2{margin:6px 0 0;font-size:30px;font-weight:900}
+.pp-cards{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.pp-c{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #E8DADD;border-radius:14px;padding:13px 18px}
+.pp-c small{display:block;color:#A07A3C;font-weight:700;font-size:13px}.pp-c b{font-size:18px;color:#2A1A1C}
+.pp-d{text-align:right;color:#6E1A2B;font-weight:900;font-size:22px;line-height:1.15}.pp-d span{display:block;font-size:12px;color:#7A6A6D;font-weight:500}
+.pp-sem{background:#6E1A2B;color:#fff}
+.pp-in{margin:12px;padding:26px 14px 18px;border:1px solid rgba(242,196,109,.5);border-radius:6px;text-align:center}
+.pp-in h2{margin:0 0 6px;font-size:32px;font-weight:900;line-height:1.25}
+.pp-sub{margin:0 0 16px;font-size:15px;color:#EBD9DC}
+.pp-date{background:#F2C46D;color:#4A1220;border-radius:12px;padding:12px;font-weight:900}
+.pp-date b{display:block;font-size:24px}.pp-date span{font-size:14px;font-weight:700}
+.pp-pts{text-align:left;margin:14px 4px 0}
+.pp-pt{margin:10px 0 2px;font-size:17px;font-weight:900}.pp-pt b{color:#F2C46D;margin-right:8px}
+.pp-pd{margin:0;font-size:14px;color:#EBD9DC}
+.pp-sem .pp-btns{padding:6px 22px 22px}.pp-sem .pp-btn{background:#fff;color:#6E1A2B!important}
+@media (max-width: 640px){
+.pp-wrap{padding:60px 14px 20px}
+/* 휴대폰: 하나씩 차례로 (앞의 것을 닫으면 다음 것이 보임) */
+.pp-row .pp:not(.gone) ~ .pp{display:none}
+}

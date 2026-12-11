@@ -20,8 +20,8 @@ window.TT_POPUPS = [
     title: '예비고1<br>학부모 설명회', sub: '서문여고·동덕여고 내신 1등급 로드맵',
     date: '12월 19일(토) 오후 1시', place: '빅토리영어학원 2층 고등관',
     points: [
-      { head: '학교별 심층 분석', text: '학교별 내신 특징 · 기출 유형 분석 · 1등급 전략' },
-      { head: '학원 시스템 안내', text: '자체 제작 자료 · 관리 시스템 · 커리큘럼' }
+      { head: '학교별 심층 분석' },
+      { head: '학원 시스템 안내' }
     ],
     button: { text: '설명회 신청하기', href: 'https://forms.gle/e4QUFKxFzqoNjYtc7' } },
   { show: true, id: '2027-winter-open', type: 'open',

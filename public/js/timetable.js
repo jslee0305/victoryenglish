@@ -152,7 +152,7 @@
     if (p.type === 'seminar') {
       return '<div class="pp pp-sem" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-in"><h2>' + p.title + '</h2><p class="pp-sub">' + esc(p.sub || '') + '</p>' +
         '<div class="pp-date"><b>' + esc(p.date) + '</b><span>' + esc(p.place || '') + '</span></div>' +
-        '<div class="pp-pts">' + (p.points || []).map(function (x, k) { return '<p class="pp-pt"><b>0' + (k + 1) + '</b>' + esc(x.head) + '</p><p class="pp-pd">' + esc(x.text) + '</p>'; }).join('') + '</div></div>' +
+        '<div class="pp-pts">' + (p.points || []).map(function (x, k) { return '<p class="pp-pt"><b>0' + (k + 1) + '</b>' + esc(x.head) + '</p>' + (x.text ? '<p class="pp-pd">' + esc(x.text) + '</p>' : ''); }).join('') + '</div></div>' +
         '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
     }
     return '<div class="pp pp-open" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-hero" style="background-image:url(' + esc(p.photo) + ')"><div><p>' + esc(p.kicker || '') + '</p><h2>' + esc(p.title) + '</h2></div></div>' +

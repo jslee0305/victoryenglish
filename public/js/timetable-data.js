@@ -21,6 +21,7 @@ window.TT_POPUPS = [
     date: '12월 19일(토) 오후 1시', place: '빅토리영어학원 2층 고등관',
     points: [
       { head: '학교별 심층 분석' },
+      { head: '학교별 1등급 전략 소개' },
       { head: '학원 시스템 안내' }
     ],
     button: { text: '설명회 신청하기', href: 'https://forms.gle/e4QUFKxFzqoNjYtc7' } },

@@ -14,7 +14,7 @@ window.TT_SECTIONS = [
 
 // 첫 화면 팝업 (여러 개면 컴퓨터에선 나란히, 휴대폰에선 하나씩 차례로 떠요)
 //   show: false 로 바꾸면 안 뜸 / until: 이 날짜(포함)까지만 뜸 / id: 내용 바꾸면 id도 바꾸기('오늘 하루 보지 않기' 초기화)
-//   type 'open'  = 사진 + 개강일 카드형,  type 'seminar' = 버건디 설명회형
+//   type 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시)
 window.TT_POPUPS = [
   { show: true, id: 'seminar-2026-12-19', until: '2026-12-19', type: 'seminar',
     title: '예비고1<br>학부모 설명회', sub: '서문여고·동덕여고 내신 1등급 로드맵',
@@ -24,6 +24,11 @@ window.TT_POPUPS = [
       { head: '학원 시스템 안내' }
     ],
     button: { text: '설명회 신청하기', href: 'https://forms.gle/e4QUFKxFzqoNjYtc7' } },
+  { show: true, id: 'seminar-m1-2026-12-19', until: '2026-12-19', type: 'seminar-light',
+    schools: ['이수중', '서문여중', '동덕여중'], title: '예비중1', title2: '학부모 설명회',
+    closed: '1차', badge: '2차 모집 중', date: '12월 19일(토) 오후 2시 30분',
+    points: [ { head: '학교별 심층 분석' }, { head: '중1은 쉬워도, 중2에서 갈린다' }, { head: '학원 시스템 안내' } ],
+    button: { text: '설명회 신청하기', href: 'https://forms.gle/2h5ZMS2tojoEAjf56' } },
   { show: true, id: '2027-winter-open', type: 'open',
     photo: '/assets/popup-classroom.jpg', kicker: 'WINTER CLASS', title: '겨울학기 개강 안내',
     items: [

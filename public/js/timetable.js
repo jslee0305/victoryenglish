@@ -149,6 +149,13 @@
   function popupHTML(p, i) {
     var foot = '<div class="pp-foot"><button type="button" data-today="' + i + '">오늘 하루 보지 않기</button><button type="button" data-close="' + i + '">닫기 ✕</button></div>';
     var btn = p.button ? '<a class="pp-btn" href="' + esc(p.button.href) + '" target="_blank" rel="noopener">' + esc(p.button.text) + '</a>' : '';
+    if (p.type === 'seminar-light') {
+      return '<div class="pp pp-lt" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-lt-top"><div class="pp-sch">' + (p.schools || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+        '<h2>' + esc(p.title) + '<br><em>' + esc(p.title2 || '') + '</em></h2></div>' +
+        '<div class="pp-when">' + (p.closed ? '<div class="pp-r1">' + esc(p.closed) + '<b>마감</b></div>' : '') + '<div class="pp-r2">' + (p.badge ? '<small>' + esc(p.badge) + '</small>' : '') + '<b>' + esc(p.date) + '</b>' + (p.place ? '<span>' + esc(p.place) + '</span>' : '') + '</div></div>' +
+        '<div class="pp-lpts">' + (p.points || []).map(function (x, k) { return '<div class="pp-lpt"><i>' + (k + 1) + '</i>' + esc(x.head) + '</div>'; }).join('') + '</div>' +
+        '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
+    }
     if (p.type === 'seminar') {
       return '<div class="pp pp-sem" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-in"><h2>' + p.title + '</h2><p class="pp-sub">' + esc(p.sub || '') + '</p>' +
         '<div class="pp-date"><b>' + esc(p.date) + '</b><span>' + esc(p.place || '') + '</span></div>' +

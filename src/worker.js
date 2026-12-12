@@ -76,15 +76,28 @@ async function fail(env, key) {
 const clearFail = (env, key) => env.DB.prepare('DELETE FROM login_fail WHERE key=?').bind(key).run();
 
 /* ---------- 방문 기록 ---------- */
-function sourceOf(ref, host) {
+// 전용 주소 꼬리표 (?from=qr 처럼 붙여서 쓰면 그 이름으로 셉니다)
+const TAGS = {
+  qr: 'QR코드', place: '네이버 플레이스', map: '네이버 지도', blog: '네이버 블로그', kakao: '카카오톡 채널',
+  insta: '인스타그램', flyer: '전단지', sms: '문자 안내', classup: '클래스업'
+};
+function sourceOf(ref, host, tag) {
+  tag = String(tag || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  if (tag) return TAGS[tag] || ('링크: ' + tag);
   if (!ref) return '직접 방문';
   let h; try { h = new URL(ref).hostname; } catch { return '기타'; }
   if (h === host || h.endsWith('.' + host) || h === 'victoryenglish.kr' || h === 'www.victoryenglish.kr') return null; // 사이트 안 이동
+  if (/place\.naver|booking\.naver/.test(h)) return '네이버 플레이스';
+  if (/map\.naver|naver\.me/.test(h)) return '네이버 지도';
   if (/blog\.naver/.test(h)) return '네이버 블로그';
-  if (/naver/.test(h)) return '네이버';
+  if (/cafe\.naver/.test(h)) return '네이버 카페';
+  if (/search\.naver/.test(h)) return '네이버 검색';
+  if (/naver/.test(h)) return '네이버 (기타)';
   if (/google/.test(h)) return '구글';
+  if (/pf\.kakao/.test(h)) return '카카오톡 채널';
   if (/daum|kakao/.test(h)) return '다음·카카오';
   if (/instagram/.test(h)) return '인스타그램';
+  if (/classup/.test(h)) return '클래스업';
   if (/bing/.test(h)) return '빙';
   return h.replace(/^www\./, '').slice(0, 60);
 }
@@ -108,7 +121,7 @@ async function hit(env, req, ctx) {
   const hash = (await sha256(saltRow.salt + '|' + ip + '|' + ua)).slice(0, 24);
   const seen = await env.DB.prepare('INSERT OR IGNORE INTO stat_seen(day,hash) VALUES(?,?)').bind(day, hash).run();
   const isNew = seen.meta.changes ? 1 : 0;
-  const src = sourceOf(b.r, new URL(req.url).hostname);
+  const src = sourceOf(b.r, new URL(req.url).hostname, b.t);
   const stmts = [
     env.DB.prepare('INSERT INTO stat_pages(day,path,views) VALUES(?,?,1) ON CONFLICT(day,path) DO UPDATE SET views=views+1').bind(day, path),
     env.DB.prepare(`INSERT INTO stat_days(day,views,visitors,mobile,pc) VALUES(?,1,?,?,?)

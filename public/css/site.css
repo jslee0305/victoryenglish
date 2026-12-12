@@ -188,3 +188,6 @@ br.m-only{display:none}
 .pp-lpt i{flex:0 0 28px;height:28px;border-radius:50%;background:#F2C46D;color:#4A1220;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
 .pp-lt .pp-btns{padding:10px 22px 22px}.pp-lt .pp-btn{background:#6E1A2B;color:#fff!important}
 @media (max-width: 640px){.pp-when{margin:14px 16px 0}.pp-r1{flex-basis:56px}.pp-r2{padding:10px 12px;min-width:0}.pp-r2 b{font-size:17px}}
+.st-help{margin:24px 0 8px;background:#F7F2F3;border-radius:12px;padding:12px 16px;font-size:14px}
+.st-help summary{cursor:pointer;font-weight:700;color:#6E1A2B}
+.st-help table{border-collapse:collapse;margin:8px 0;font-size:14px}.st-help td{padding:4px 12px 4px 0}.st-help td+td{font-family:monospace;color:#6E1A2B}

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://victoryenglish.kr/</loc></url>
-  <url><loc>https://victoryenglish.kr/about/</loc></url>
-  <url><loc>https://victoryenglish.kr/middle/</loc></url>
-  <url><loc>https://victoryenglish.kr/high/</loc></url>
-  <url><loc>https://victoryenglish.kr/reviews/</loc></url>
+  <url><loc>https://victoryenglish.kr/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
+  <url><loc>https://victoryenglish.kr/about/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://victoryenglish.kr/middle/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://victoryenglish.kr/high/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://victoryenglish.kr/reviews/</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority></url>
 </urlset>

@@ -94,7 +94,7 @@ window.TT_GROUPS = [
   {
     id: "dd3", school: "동덕여고", grade: "예비고3",
     classes: [
-      { name: "수능 1등급 Project반", days: "일", time: "8:00–9:30", clinic: "5:00–6:30", teacher: "강수정 원장님", start: "1/3(일)",
+      { name: "수능 1등급 Project반", days: "일", time: "8:00–9:30", clinic: "6:30–8:00", teacher: "강수정 원장님", start: "1/3(일)",
         detail: [
           ["수업내용", "고2–3 수준의 고난도 어휘 및 독해 수업 (고3 기출)"],
           ["수강대상", "고3 수준의 독해학습이 필요하고, 고난도 유형에 대한 공략을 확실히 하고자 하는 학생"]

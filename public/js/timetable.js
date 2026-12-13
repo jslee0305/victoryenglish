@@ -10,7 +10,7 @@
     });
   };
 
-  var XC = { '마감주의': '#C07A00', '정원마감': '#E0201B', 'New!': '#1F6FD1' };
+  var XC = { '마감주의': '#C07A00', '마감임박': '#E0571B', '정원마감': '#E0201B', 'New!': '#1F6FD1' };
   var SUB = { '예비고1': '(현 중3)', '예비고2': '(현 고1)', '예비중1': '(현 초6)', '예비중2': '(현 중1)', '예비중3': '(현 중2)' };
   var SHORT = { '동덕여고': '동덕', '서문여고': '서문' };
 
@@ -88,8 +88,8 @@
         (g.classes || []).forEach(function (r, i) {
           var rowStyle = base + (i % 2 ? ' background: #FBF6F4;' : ' background: #FFFFFF;') + ' border-top: 1px solid #EFE8E4;';
           var cells;
+          var top = r.tag ? '<span class="m-xtag" style="display: inline-block; width: 0; overflow: visible; vertical-align: top; transform-origin: left bottom; transform: translate(4px, -9px) rotate(-10deg); font-size: ' + (r.tag === '정원마감' ? '12px' : '11px') + '; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; color: ' + (XC[r.tag] || '#A3273B') + ';">' + esc(r.tag) + '</span>' : '';
           if (mid) {
-            var top = r.tag ? '<span class="m-xtag" style="display: inline-block; width: 0; overflow: visible; vertical-align: top; transform-origin: left bottom; transform: translate(4px, -9px) rotate(-10deg); font-size: ' + (r.tag === '정원마감' ? '12px' : '11px') + '; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; color: ' + (XC[r.tag] || '#A3273B') + ';">' + esc(r.tag) + '</span>' : '';
             cells = cellHtml(heads[0], r.name, B, top) +
               cellHtml(heads[1], r.teacher, 'font-size: 15px; font-weight: 700; color: ' + (TC[r.teacher] || '#2A1A1C') + ';') +
               cellHtml(heads[2], r.days, D) +
@@ -98,7 +98,7 @@
           } else {
             var hs = HT(r.time, r.clinic);
             var sub = hs.sub ? '<span style="display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: #A3273B; white-space: nowrap;">' + esc(hs.sub) + '</span>' : '';
-            cells = cellHtml(heads[0], r.name, B) +
+            cells = cellHtml(heads[0], r.name, B, top) +
               cellHtml(heads[1], r.teacher || '미정', 'font-size: 15px; white-space: nowrap; font-weight: 700; color: ' + (TC[r.teacher] || '#9A8A8C') + ';') +
               cellHtml(heads[2], r.days, D) +
               cellHtml(heads[3], hs.top, T, sub) +

@@ -130,7 +130,10 @@
         var pill = 'display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #FFFFFF; color: #6E1A2B; font-size: 18px; font-weight: 700; white-space: nowrap;';
         var arrow = '<span aria-hidden="true" style="color: #F2C46D; font-size: 24px; font-weight: 900;">›</span>';
         h += '<div class="m-reg" style="margin: 14px 0 0; background: #6E1A2B; padding: 24px 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;"><b style="font-size: 22px; font-weight: 900; color: #F2C46D;">등록 과정</b><span style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;">' +
-          ['레벨테스트', '성적 상담', '등록'].map(function (t, i) { return (i ? arrow : '') + '<span style="' + pill + '">' + t + '</span>'; }).join('') + '</span></div>';
+          ['레벨테스트', '성적 상담', '등록'].map(function (t, i) {
+            if (i === 0) return '<a class="m-reg-link" href="https://forms.gle/khnWUiebouB6LyhHA" target="_blank" rel="noopener" title="레벨테스트 신청서 열기" style="' + pill + ' background: #F2C46D; text-decoration: none; gap: 6px;">' + t + ' <span aria-hidden="true" style="font-size: 15px;">↗</span></a>';
+            return arrow + '<span style="' + pill + '">' + t + '</span>';
+          }).join('') + '</span></div>';
       }
       return h + '</div>';
     }).join('');

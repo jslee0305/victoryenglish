@@ -34,3 +34,6 @@
 
 ## 첫 화면 팝업 (2026-12-11)
 `public/js/timetable-data.js`의 `TT_POPUPS`에서 내용·기간(until)·켜기/끄기(show)를 고침. 개강 안내는 사진+카드형(open), 설명회는 버건디형(seminar). 사진은 `public/assets/popup-classroom.jpg`.
+
+## 연락처 바로가기
+`public/js/contact.js` (모든 페이지). PC는 로고 오른쪽 전화번호 + 첫 화면 '내 수업 찾기' 아래 전화·카카오 버튼, 휴대폰은 화면 맨 아래 고정 버튼줄(전화·카카오·레벨테스트). 번호·주소는 파일 맨 위에서 바꿉니다. 새 페이지를 만들면 `<script src="/js/contact.js" defer></script>`를 넣어 주세요.

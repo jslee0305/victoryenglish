@@ -1,9 +1,9 @@
 // 연락처 바로가기 (모든 페이지)
-// - PC: 로고 영역 오른쪽 위 전화번호 / 첫 화면 '내 수업 찾기' 메뉴 아래 전화·카카오 버튼
-// - 휴대폰: 화면 맨 아래 고정 버튼줄(전화 · 카카오 상담 · 레벨테스트 신청)
+// - PC: 로고 영역 오른쪽 위 전화번호 / 첫 화면 '내 수업 찾기' 메뉴 아래 전화·문자 버튼
+// - 휴대폰: 화면 맨 아래 고정 버튼줄(전화 · 문자 상담 · 레벨테스트 신청)
 (function () {
   var TEL = '02-588-0579', TEL_HREF = 'tel:025880579';
-  var KAKAO = 'http://pf.kakao.com/_HzUBG';
+  var SMS = '010-2567-0578', SMS_HREF = 'sms:01025670578';
   var FORM = 'https://forms.gle/khnWUiebouB6LyhHA';
 
   function add() {
@@ -18,13 +18,13 @@
       menu.insertAdjacentHTML('beforeend',
         '<div class="ct-side"><p>상담 문의</p>' +
         '<a class="ct-side-tel" href="' + TEL_HREF + '"><span aria-hidden="true">☎</span> ' + TEL + '</a>' +
-        '<a class="ct-side-kakao" href="' + KAKAO + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> 카카오톡 상담</a></div>');
+        '<a class="ct-side-sms" href="' + SMS_HREF + '"><span>✉ 문자 상담</span><b>' + SMS + '</b></a></div>');
     }
     if (!document.querySelector('.ct-bar')) {
       document.body.insertAdjacentHTML('beforeend',
         '<nav class="ct-bar" aria-label="빠른 연락">' +
         '<a href="' + TEL_HREF + '"><span aria-hidden="true">📞</span>전화 상담</a>' +
-        '<a href="' + KAKAO + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>카카오 상담</a>' +
+        '<a class="ct-bar-sms" href="' + SMS_HREF + '"><span aria-hidden="true">✉️</span>문자 상담</a>' +
         '<a class="ct-bar-go" href="' + FORM + '" target="_blank" rel="noopener">레벨테스트 신청</a></nav>');
       document.body.classList.add('has-ct-bar');
     }

@@ -14,9 +14,18 @@ window.TT_SECTIONS = [
 
 // 첫 화면 팝업 (여러 개면 컴퓨터에선 나란히, 휴대폰에선 하나씩 차례로 떠요)
 //   show: false 로 바꾸면 안 뜸 / until: 이 날짜(포함)까지만 뜸 / id: 내용 바꾸면 id도 바꾸기('오늘 하루 보지 않기' 초기화)
-//   type 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시)
+//   type 'change' = 수업 변경 안내형(버건디) / 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시)
 window.TT_POPUPS = [
-  { show: true, id: 'seminar-2026-12-19', until: '2026-12-19', type: 'seminar',
+  { show: true, id: 'hs1-weekly-2027', type: 'change',
+    school: '서문여고·동덕여고', title: '예비고1<br>수업 변경 안내',
+    from: '주 2회', to: '주 1회', what: 'Core반 · Plus반',
+    rows: [
+      { name: 'Core반', day: '화요일', time: '5:00–10:00', start: '1/5(화) 개강' },
+      { name: 'Plus반', day: '목요일', time: '5:00–10:00', start: '1/7(목) 개강' }
+    ],
+    extra: '+ 일요일 선택 클리닉',
+    button: { text: '레벨테스트 신청', href: 'https://forms.gle/khnWUiebouB6LyhHA' } },
+  { show: false, id: 'seminar-2026-12-19', until: '2026-12-19', type: 'seminar',
     title: '예비고1<br>학부모 설명회', sub: '서문여고·동덕여고 내신 1등급 로드맵',
     date: '12월 19일(토) 오후 1시', place: '빅토리영어학원 2층 고등관',
     points: [
@@ -25,7 +34,7 @@ window.TT_POPUPS = [
       { head: '학원 시스템 안내' }
     ],
     button: { text: '설명회 신청하기', href: 'https://forms.gle/e4QUFKxFzqoNjYtc7' } },
-  { show: true, id: 'seminar-m1-2026-12-19', until: '2026-12-19', type: 'seminar-light',
+  { show: false, id: 'seminar-m1-2026-12-19', until: '2026-12-19', type: 'seminar-light',
     schools: ['이수중', '서문여중', '동덕여중'], title: '예비중1', title2: '학부모 설명회',
     closed: '1차', badge: '2차 모집 중', date: '12월 19일(토) 오후 2시 30분',
     points: [ { head: '학교별 심층 분석' }, { head: '중1은 쉬워도, 중2에서 갈린다' }, { head: '학원 시스템 안내' } ],
@@ -43,7 +52,7 @@ window.TT_POPUPS = [
 window.TT_TEACHER_COLOR = { '유진T': '#B23A48', '지수T': '#2F5BA8', '지현T': '#8A5A00', '강수정 원장님': '#6E1A2B', '효정T': '#2E7D5B' };
 
 /* 반 목록
-   고등부 반: name(클래스), days(요일), time(수업 시간), clinic(클리닉 시간), teacher, start(개강일), detail(상세보기 내용, 여러 줄이면 ["제목", ["줄1", "줄2"]])
+   고등부 반: name(클래스), freq(이름 옆 작은 글씨, 예: '주 1회'), days(요일), time(수업 시간), clinic(클리닉 시간), teacher, start(개강일), detail(상세보기 내용, 여러 줄이면 ["제목", ["줄1", "줄2"]])
      - 시간에 요일이 붙으면 '5:00–9:30 (화)' 처럼 씁니다.
    중등부 반: name, days, time, teacher, level(수업수준), tag('정원마감' / '마감주의' / '마감임박' / 'New!' / '')
 */
@@ -58,13 +67,13 @@ window.TT_GROUPS = [
           ["수강대상", "고교 진학 전, 기초를 빠르게 채우고 싶은 학생"],
           ["특징", "중등과는 다른 고등 영어의 학습량과 습관을 체화시키는 반복 훈련을 진행"]
         ] },
-      { name: "Core반", days: "화", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "강수정 원장님", start: "1/5(화)",
+      { name: "Core반", freq: "주 1회", days: "화", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "강수정 원장님", start: "1/5(화)",
         detail: [
           ["수업내용", "고1–2 수준의 심화 어휘/독해 + 동덕여고 '필수' 문법서술형"],
           ["수강대상", "중상위권에서 최상위권 도약을 꿈꾸는 학생"],
           ["특징", "전 범위 실력 굳히기 및 약점(구멍) 메우기 수업, 탄탄한 기본기를 바탕으로 실전 고등 독해와 서술형까지 완벽하게 대비"]
         ] },
-      { name: "Plus반", days: "목", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "강수정 원장님", start: "1/7(목)",
+      { name: "Plus반", freq: "주 1회", days: "목", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "강수정 원장님", start: "1/7(목)",
         detail: [
           ["수업내용", "고2–3 수준의 어휘/독해 + 강남/서초 주요 고교 '심화' 문법서술형"],
           ["특징", "1등급은 기본, 의치한약수 등 최상위권을 목표로 하는 정예반. 실력으로 경쟁하며 압도적인 실력 차이를 만듭니다."]
@@ -126,13 +135,13 @@ window.TT_GROUPS = [
           ["수강대상", "고교 진학 전, 기초를 빠르게 채우고 싶은 학생"],
           ["특징", "매주 어휘 누적 테스트와 어법 개념 반복으로 중등과는 다른 고등 영어의 학습량과 습관을 체화시키고, 짧은 조건 영작부터 철자까지 정확하게 쓰는 습관을 만듭니다."]
         ] },
-      { name: "Core반", days: "화", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "효정T", start: "1/5(화)",
+      { name: "Core반", freq: "주 1회", days: "화", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "효정T", start: "1/5(화)",
         detail: [
           ["수업내용", "고1–2 수준의 심화 어휘/독해 + 서문여고 '필수' 문법서술형"],
           ["수강대상", "중상위권에서 상위권 도약을 꿈꾸는 학생"],
           ["특징", "영영풀이와 유·반의어까지 익혀 서문여고 어휘 문제에 대비하고, 〈보기〉 배열과 어형 변화 조건이 붙은 서술형을 실제 기출로 연습합니다. 전 범위 실력 굳히기와 약점(구멍) 메우기로 실전 고등 독해와 서술형까지 완벽하게 대비합니다."]
         ] },
-      { name: "Plus반", days: "목", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "효정T", start: "1/7(목)",
+      { name: "Plus반", freq: "주 1회", days: "목", time: "5:00–10:00", clinic: "일요일 선택 클리닉", teacher: "효정T", start: "1/7(목)",
         detail: [
           ["수업내용", "고2–3 수준의 어휘/독해 + 서문여고·강남/서초 주요 고교 '심화' 문법서술형"],
           ["특징", "1등급은 기본, 의치한약수 등 최상위권을 목표로 하는 정예반. 고난도 어휘와 밑줄형 어법처럼 상위권을 가르는 문제까지 대비하고, 감점 없는 답안을 쓰는 훈련으로 압도적인 실력 차이를 만듭니다."]

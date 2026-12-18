@@ -101,7 +101,7 @@
           } else {
             var hs = HT(r.time, r.clinic);
             var sub = hs.sub ? '<span style="display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: #A3273B; white-space: nowrap;">' + esc(hs.sub) + '</span>' : '';
-            cells = cellHtml(heads[0], r.name, B, top) +
+            cells = cellHtml(heads[0], r.name, B, (r.freq ? '<span class="tt-freq">(' + esc(r.freq) + ')</span>' : '') + top) +
               cellHtml(heads[1], r.teacher || '미정', 'font-size: 15px; white-space: nowrap; font-weight: 700; color: ' + (TC[r.teacher] || '#9A8A8C') + ';') +
               cellHtml(heads[2], r.days, D) +
               cellHtml(heads[3], hs.top, T, sub) +
@@ -160,6 +160,13 @@
         '<h2>' + esc(p.title) + '<br><em>' + esc(p.title2 || '') + '</em></h2></div>' +
         '<div class="pp-when">' + (p.closed ? '<div class="pp-r1">' + esc(p.closed) + '<b>마감</b></div>' : '') + '<div class="pp-r2">' + (p.badge ? '<small>' + esc(p.badge) + '</small>' : '') + '<b>' + esc(p.date) + '</b>' + (p.place ? '<span>' + esc(p.place) + '</span>' : '') + '</div></div>' +
         '<div class="pp-lpts">' + (p.points || []).map(function (x, k) { return '<div class="pp-lpt"><i>' + (k + 1) + '</i>' + esc(x.head) + '</div>'; }).join('') + '</div>' +
+        '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
+    }
+    if (p.type === 'change') {
+      return '<div class="pp pp-sem pp-chg" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-in"><p class="pp-sch1">' + esc(p.school || '') + '</p><h2>' + p.title + '</h2>' +
+        '<p class="pp-what">' + esc(p.what || '') + '</p><div class="pp-shift"><s>' + esc(p.from) + '</s><i aria-hidden="true">→</i><b>' + esc(p.to) + '</b></div>' +
+        '<div class="pp-rows">' + (p.rows || []).map(function (r) { return '<div class="pp-rw"><b>' + esc(r.name) + '</b><span><strong>' + esc(r.day) + '</strong> ' + esc(r.time) + '</span><em>' + esc(r.start || '') + '</em></div>'; }).join('') + '</div>' +
+        (p.extra ? '<p class="pp-extra">' + esc(p.extra) + '</p>' : '') + '</div>' +
         '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
     }
     if (p.type === 'seminar') {

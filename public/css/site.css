@@ -213,3 +213,18 @@ br.m-only{display:none}
 .ct-bar a.ct-bar-go{background:#6E1A2B;color:#F2C46D;flex-grow:1.25}
 body.has-ct-bar{padding-bottom:calc(60px + env(safe-area-inset-bottom));background:#4A1220}
 }
+/* 수업 변경 안내 팝업 (type 'change') */
+.pp-sch1{margin:0 0 8px;font-size:15px;font-weight:700;color:#F2C46D;letter-spacing:.02em}
+.pp-what{margin:14px 0 6px;font-size:16px;font-weight:700;color:#EBD9DC}
+.pp-shift{display:flex;align-items:center;justify-content:center;gap:12px;background:#F2C46D;color:#4A1220;border-radius:12px;padding:12px 10px;font-weight:900}
+.pp-shift s{font-size:20px;color:#8A5A60;text-decoration-thickness:2px}
+.pp-shift i{font-style:normal;font-size:22px}
+.pp-shift b{font-size:30px}
+.pp-rows{margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.pp-rw{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(242,196,109,.35);border-radius:10px;padding:10px 14px}
+.pp-rw b{grid-row:1 / span 2;font-size:19px;font-weight:900;color:#F2C46D}
+.pp-rw span{font-size:17px;font-weight:700}
+.pp-rw span strong{font-weight:900}
+.pp-rw em{font-style:normal;font-size:13px;color:#EBD9DC}
+.pp-extra{margin:12px 0 0;font-size:16px;font-weight:900;color:#F2C46D}
+.tt-freq{margin-left:5px;font-size:14px;font-weight:700;color:#A3273B;white-space:nowrap}

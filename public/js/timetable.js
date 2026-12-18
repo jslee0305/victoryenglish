@@ -29,8 +29,11 @@
   // 고등부 시간 칸: 위는 전체 시간, 아래는 (클리닉 …)
   function HT(time, cli) {
     var c = RG(time), k = RG(cli);
+    // 요일마다 시간이 다르면 "월 5:30–9:00 / 금 5:00–8:30" 처럼 적으면 두 줄로 표시
+    if (String(time).indexOf(' / ') >= 0) return { top: String(time).split(' / ').join('\n'), sub: cli ? '(' + cli + ')' : '' };
     if (!c) return { top: time, sub: cli ? '(클리닉 ' + cli + ')' : '' };
-    if (!k) return { top: c.a + ' – ' + c.b, sub: '' };
+    // 클리닉 칸에 시간 대신 글자(예: "일요일 선택 클리닉")를 적으면 그대로 표시
+    if (!k) return { top: c.a + ' – ' + c.b, sub: cli ? '(' + cli + ')' : '' };
     if (c.day) return { top: c.day + ' ' + c.a + ' – ' + c.b, sub: '(클리닉 ' + k.day + ' ' + k.a + ' – ' + k.b + ')' };
     var a = c.A <= k.A ? c.a : k.a, b = c.B >= k.B ? c.b : k.b;
     return { top: a + ' – ' + b, sub: '(클리닉 ' + k.a + ' – ' + k.b + ')' };

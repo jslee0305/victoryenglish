@@ -202,7 +202,7 @@ window.TT_GROUPS = [
     id: "m1", school: "중등부", grade: "예비중1",
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
-      { name: "Seed", days: "화목", time: "3:30–6:00", teacher: "유진T", level: "초6–중1", tag: "마감주의" },
+      { name: "Seed", days: "화목", time: "3:30–6:00", teacher: "유진T", level: "초6–중1", tag: "정원마감" },
       { name: "Seed", days: "수금", time: "수 3:30–6:00 / 금 5:00–7:30", teacher: "유진T", level: "초6–중1", tag: "" },
       { name: "Core", days: "월수", time: "5:00–7:30", teacher: "유진T", level: "중2", tag: "" },
       { name: "Core", days: "화목", time: "5:00–7:30", teacher: "유진T", level: "중2", tag: "정원마감" },

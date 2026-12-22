@@ -8,7 +8,7 @@
 //   first: 이 묶음이 시작되는 학교/구분 이름 (TT_GROUPS 의 school 값)
 //   style: 'dark' = 버건디 박스, 'light' = 밝은색 박스
 window.TT_SECTIONS = [
-  { first: '동덕여고', title: '서문여고·동덕여고 Pre내신 시간표 (1~2월)', open: '1/3(일) 순차 개강', style: 'dark' },
+  { first: '동덕여고', title: '동덕여고·서문여고 Pre내신 시간표 (1~2월)', open: '1/3(일) 순차 개강', style: 'dark' },
   { first: '중등부', title: '중등부 12월 시간표', open: '12/16(수) 순차 개강', style: 'light' }
 ];
 
@@ -17,7 +17,7 @@ window.TT_SECTIONS = [
 //   type 'change' = 수업 변경 안내형(버건디) / 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시)
 window.TT_POPUPS = [
   { show: true, id: 'hs1-weekly-2027', type: 'change',
-    school: '서문여고·동덕여고', title: '예비고1<br>수업 변경 안내',
+    school: '동덕여고·서문여고', title: '예비고1<br>수업 변경 안내',
     from: '주 2회', to: '주 1회', what: 'Core반 · Plus반',
     rows: [
       { name: 'Core반', day: '화요일', time: '5:00–10:00', start: '1/5(화) 개강' },
@@ -42,7 +42,7 @@ window.TT_POPUPS = [
   { show: true, id: '2027-winter-open', type: 'open',
     photo: '/assets/popup-classroom.jpg', kicker: 'WINTER CLASS', title: '겨울학기 개강 안내',
     items: [
-      { small: '서문여고·동덕여고', head: '고등부 Pre내신반', date: '1/3(일)', note: '순차 개강' },
+      { small: '동덕여고·서문여고', head: '고등부 Pre내신반', date: '1/3(일)', note: '순차 개강' },
       { small: '예비중1·2·3', head: '중등부 정규반', date: '12/16(수)', note: '순차 개강' }
     ],
     button: { text: '레벨테스트 신청', href: 'https://forms.gle/khnWUiebouB6LyhHA' } }

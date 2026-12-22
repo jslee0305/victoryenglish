@@ -179,7 +179,7 @@ window.TT_GROUPS = [
     classes: [
       { name: "Seed", days: "월수", time: "월 6:30–9:30 / 수 5:00–8:00", teacher: "지현T", level: "중2–중3", tag: "" },
       { name: "Seed", days: "화목", time: "7:00–10:00", teacher: "지현T", level: "중2–중3", tag: "" },
-      { name: "Core", days: "화목", time: "5:00–8:00", teacher: "지현T", level: "중3–고1", tag: "" },
+      { name: "Core", days: "화목", time: "5:00–8:00", teacher: "지현T", level: "중3–고1", tag: "마감주의" },
       { name: "Core 1", days: "수금", time: "6:00–9:00", teacher: "지수T", level: "중3–고1", tag: "마감주의" },
       { name: "Core 2", days: "수금", time: "6:00–9:00", teacher: "지현T", level: "중3–고1", tag: "" },
       { name: "Plus", days: "월수", time: "5:00–8:00", teacher: "지수T", level: "고1–고2", tag: "마감주의" }

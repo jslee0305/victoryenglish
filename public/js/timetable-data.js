@@ -61,7 +61,7 @@ window.TT_GROUPS = [
     id: "dd1", school: "동덕여고", grade: "예비고1",
     note: "수업일마다 1시간, 원장 담임의 서술형 개별지도 포함",
     classes: [
-      { name: "Seed반", days: "월수", time: "6:30–8:30", clinic: "5:00–6:30", teacher: "강수정 원장님", start: "1/4(월)",
+      { name: "Seed반", freq: "주 2회", days: "월수", time: "6:30–8:30", clinic: "5:00–6:30", teacher: "강수정 원장님", start: "1/4(월)",
         detail: [
           ["수업내용", "고1 수준의 필수 어휘/독해 + 동덕여고 '기본' 문법서술형"],
           ["수강대상", "고교 진학 전, 기초를 빠르게 채우고 싶은 학생"],
@@ -129,7 +129,7 @@ window.TT_GROUPS = [
     id: "sm1", school: "서문여고", grade: "예비고1",
     note: "수업일마다 1시간, 박효정 서문여고 전임강사의 서답형 개별지도 포함",
     classes: [
-      { name: "Seed반", days: "월금", time: "월 5:30–9:00 / 금 5:00–8:30", clinic: "", teacher: "효정T", start: "1/4(월)",
+      { name: "Seed반", freq: "주 2회", days: "월금", time: "월 5:30–9:00 / 금 5:00–8:30", clinic: "", teacher: "효정T", start: "1/4(월)",
         detail: [
           ["수업내용", "고1 수준의 필수 어휘/독해 + 서문여고 '기본' 문법서술형"],
           ["수강대상", "고교 진학 전, 기초를 빠르게 채우고 싶은 학생"],

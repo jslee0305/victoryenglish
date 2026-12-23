@@ -228,3 +228,32 @@ body.has-ct-bar{padding-bottom:calc(60px + env(safe-area-inset-bottom));backgrou
 .pp-rw em{font-style:normal;font-size:13px;color:#EBD9DC}
 .pp-extra{margin:12px 0 0;font-size:16px;font-weight:900;color:#F2C46D}
 .tt-freq{margin-left:5px;font-size:14px;font-weight:700;color:#A3273B;white-space:nowrap}
+/* 시간 막대형 시간표 (layout: 'timeline') */
+.tl{padding:16px 18px 0;background:#fff}
+.tl-info{margin:0 0 12px;font-size:15px;color:#4A3A3C;text-align:right}.tl-info b{color:#6E1A2B;font-weight:900}
+.tl-slots{display:grid;grid-template-columns:170px 1fr 112px;column-gap:12px;font-size:14px;margin-bottom:4px}
+.tl-slots .tl-sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tl-sg div{text-align:center;padding:7px 2px;background:#FAF6F4;border:1px solid #EFE2C8;font-weight:700;color:#4A3A3C}
+.tl-row{display:grid;grid-template-columns:170px 1fr 112px;align-items:center;column-gap:12px;padding:12px 0;border-top:1px solid #F0E6E8}
+.tl-slots + .tl-row{margin-top:10px}
+.tl-nm{font-weight:900;font-size:17px;line-height:1.35;color:#2A1A1C}.tl-nm small{display:block;font-size:12px;font-weight:900}
+.tl-bars{display:grid;gap:4px}
+.tl-bar{border-radius:8px;padding:9px 6px;text-align:center;font-size:14px;font-weight:900;background:#6E1A2B;color:#fff}
+.tl-bar.alt{background:#fff;border:1.5px dashed #E2C08A;color:#A07A3C;padding:7.5px 6px}
+.tl-sub{grid-column:2;grid-row:2;margin:6px 0 0;font-size:14px;font-weight:700;color:#A3273B}
+.tl-btn{grid-column:3;grid-row:1;justify-self:end}
+.tl-foot{margin:0 -18px;padding:12px 18px;background:#FBF6F4;font-size:14px;color:#4A3A3C;border-top:1px solid #F0E6E8}
+.tl [id^=det-]{margin:0 -18px}
+.tl [id^=det-]:not([hidden]){display:flex}
+@media (max-width: 640px){
+.tl{padding:12px 12px 0}
+.tl-info{text-align:left}
+.tl-slots{grid-template-columns:1fr;font-size:12px}.tl-slots > span{display:none}
+.tl-row{grid-template-columns:1fr auto}
+.tl-nm{grid-column:1/-1;margin-bottom:8px;font-size:16px}.tl-nm small{display:inline;margin-left:6px}
+.tl-bars{grid-column:1/-1}.tl-bar{font-size:12px}
+.tl-sub{grid-column:1/-1;grid-row:auto}
+.tl-btn{grid-column:1/-1;grid-row:auto;margin-top:8px;justify-self:stretch}
+.tl-foot{margin:0 -12px;padding:12px}
+.tl [id^=det-]{margin:0 -12px}
+}

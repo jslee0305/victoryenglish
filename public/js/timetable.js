@@ -88,6 +88,27 @@
         h += '<div class="m-gcell" style="flex: 0 0 116px; background: #FBF3E3; border-right: 1px solid #EFE2C8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 6px; text-align: center;"><b style="font-size: 21px; font-weight: 900; color: #6E1A2B; line-height: 1.2;">' + esc(g.grade) + '</b><span style="font-size: 13px; font-weight: 700; color: #8A6A3C;">' + esc(SUB[g.grade] || '') + '</span></div>';
         h += '<div style="flex: 1; min-width: 0;">';
 
+        // 시간 막대형(예: 동덕 예비고2)
+        if (g.layout === 'timeline') {
+          h += '<div class="tl">' + (g.info ? '<p class="tl-info">' + esc(g.info) + '<b>' + esc(g.infoStrong || '') + '</b></p>' : '') +
+            '<div class="tl-slots"><span></span><div class="tl-sg">' + (g.slots || []).map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') + '</div><span></span></div>';
+          (g.classes || []).forEach(function (r, i) {
+            var detId = 'det-' + g.id + '-' + i;
+            h += '<div class="tl-row"><div class="tl-nm">' + esc(r.name) + (r.tag ? '<small style="color:' + (XC[r.tag] || '#A3273B') + '">' + esc(r.tag) + '</small>' : '') + '</div>' +
+              '<div class="tl-bars" style="grid-template-columns: repeat(' + (g.slots || []).length + ', 1fr);">' + (r.bars || []).map(function (b) {
+                return '<div class="tl-bar' + (b.alt ? ' alt' : '') + '" style="grid-column: ' + (b.from + 1) + ' / ' + (b.to + 1) + ';">' + esc(b.text) + '</div>';
+              }).join('') + '</div>' +
+              (r.sub ? '<p class="tl-sub">' + esc(r.sub) + '</p>' : '') +
+              '<button type="button" class="tt-toggle tl-btn" aria-expanded="false" aria-controls="' + detId + '">상세보기 ▼</button></div>';
+            h += '<div id="' + esc(detId) + '" hidden style="background: #FBF6F4; border-top: 1px dashed #E2C08A; padding: 18px 20px 20px; flex-direction: column; gap: 14px;">' +
+              (r.detail || []).map(function (b) {
+                return '<div><p style="margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #6E1A2B; border-left: 4px solid #6E1A2B; padding-left: 10px;">' + esc(b[0]) + '</p><p style="margin: 0; padding-left: 14px; font-size: 15px; line-height: 1.7; color: #2A1A1C;">' + (Array.isArray(b[1]) ? b[1].map(esc).join('<br>') : esc(b[1])) + '</p></div>';
+              }).join('') + '</div>';
+          });
+          h += (g.footer ? '<p class="tl-foot">※ ' + esc(g.footer) + '</p>' : '') + '</div></div></div>';
+          return;
+        }
+
         (g.classes || []).forEach(function (r, i) {
           var rowStyle = base + (i % 2 ? ' background: #FBF6F4;' : ' background: #FFFFFF;') + ' border-top: 1px solid #EFE8E4;';
           var cells;

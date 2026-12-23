@@ -235,10 +235,10 @@ body.has-ct-bar{padding-bottom:calc(60px + env(safe-area-inset-bottom));backgrou
 .tl-slots .tl-sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .tl-sg div{text-align:center;padding:7px 2px;background:#FAF6F4;border:1px solid #EFE2C8;font-weight:700;color:#4A3A3C}
 .tl-row{display:grid;grid-template-columns:170px 1fr 112px;align-items:center;column-gap:12px;padding:12px 0;border-top:1px solid #F0E6E8}
-.tl-slots + .tl-row{margin-top:10px}
+.tl-info + .tl-row{border-top:0}
 .tl-nm{font-weight:900;font-size:17px;line-height:1.35;color:#2A1A1C}.tl-nm small{display:block;font-size:12px;font-weight:900}
 .tl-bars{display:grid;gap:4px}
-.tl-bar{border-radius:8px;padding:9px 6px;text-align:center;font-size:14px;font-weight:900;background:#6E1A2B;color:#fff}
+.tl-bar{white-space:pre-line;line-height:1.35;border-radius:8px;padding:9px 6px;text-align:center;font-size:14px;font-weight:900;background:#6E1A2B;color:#fff}
 .tl-bar.alt{background:#fff;border:1.5px dashed #E2C08A;color:#A07A3C;padding:7.5px 6px}
 .tl-sub{grid-column:2;grid-row:2;margin:6px 0 0;font-size:14px;font-weight:700;color:#A3273B}
 .tl-btn{grid-column:3;grid-row:1;justify-self:end}

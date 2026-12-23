@@ -183,6 +183,11 @@
         '<div class="pp-lpts">' + (p.points || []).map(function (x, k) { return '<div class="pp-lpt"><i>' + (k + 1) + '</i>' + esc(x.head) + '</div>'; }).join('') + '</div>' +
         '<div class="pp-btns">' + btn + '</div>' + foot + '</div>';
     }
+    if (p.type === 'congrats') {
+      return '<div class="pp pp-cg" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-cg-in"><div class="pp-cg-w"><p>' + esc(p.kicker || '') + '</p><h2>' + esc(p.title) + '</h2><h3>' + esc(p.title2 || '') + '</h3></div>' +
+        '<p class="pp-cg-who">' + esc(p.who || '').replace(/\*/g, '<i>*</i>') + '</p><p class="pp-cg-car">' + esc(p.career || '') + '</p>' +
+        '<p class="pp-cg-msg">' + esc(p.message || '') + '</p></div>' + foot + '</div>';
+    }
     if (p.type === 'change') {
       return '<div class="pp pp-sem pp-chg" role="dialog" aria-modal="true" data-i="' + i + '"><div class="pp-in"><p class="pp-sch1">' + esc(p.school || '') + '</p><h2>' + p.title + '</h2>' +
         '<p class="pp-what">' + esc(p.what || '') + '</p><div class="pp-shift"><s>' + esc(p.from) + '</s><i aria-hidden="true">→</i><b>' + esc(p.to) + '</b></div>' +
@@ -209,6 +214,13 @@
       try { return localStorage.getItem('popup-hide-' + p.id) !== today; } catch (e) { return true; }
     });
     if (!list.length) return;
+    // 합격 축하형 제목 글꼴(명조): 실제로 쓰는 글자만 받아서 가볍게
+    var cg = list.filter(function (p) { return p.type === 'congrats'; }).map(function (p) { return p.title + (p.title2 || '') + (p.who || ''); }).join('');
+    if (cg) {
+      var lk = document.createElement('link'); lk.rel = 'stylesheet';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap&text=' + encodeURIComponent(cg);
+      document.head.appendChild(lk);
+    }
     box.innerHTML = '<div class="pp-row">' + list.map(popupHTML).join('') + '</div>';
     box.hidden = false;
     var left = list.length;

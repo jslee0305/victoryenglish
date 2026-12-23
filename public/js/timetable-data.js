@@ -14,8 +14,12 @@ window.TT_SECTIONS = [
 
 // 첫 화면 팝업 (여러 개면 컴퓨터에선 나란히, 휴대폰에선 하나씩 차례로 떠요)
 //   show: false 로 바꾸면 안 뜸 / until: 이 날짜(포함)까지만 뜸 / id: 내용 바꾸면 id도 바꾸기('오늘 하루 보지 않기' 초기화)
-//   type 'change' = 수업 변경 안내형(버건디) / 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시)
+//   type 'change' = 수업 변경 안내형(버건디) / 'open' = 사진 + 개강일 카드형 / 'seminar' = 버건디 설명회형 / 'seminar-light' = 크림색 설명회형(1차 마감·2차 표시) / 'congrats' = 합격 축하형(크림색 월계관, 버튼 없음)
 window.TT_POPUPS = [
+  { show: true, id: 'snu-2027', type: 'congrats',
+    kicker: '2027학년도 수시', title: '서울대학교', title2: '경영학과 합격',
+    who: '동덕여고3 김*림', career: '빅토리영어학원 3년 재원',
+    message: '노력으로 이룬 값진 결실, 진심으로 축하합니다.' },
   { show: true, id: 'hs1-weekly-2027', type: 'change',
     school: '동덕여고·서문여고', title: '예비고1<br>수업 변경 안내',
     from: '주 2회', to: '주 1회', what: 'Core반 · Plus반',

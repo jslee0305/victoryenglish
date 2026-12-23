@@ -257,3 +257,16 @@ body.has-ct-bar{padding-bottom:calc(60px + env(safe-area-inset-bottom));backgrou
 .tl-foot{margin:0 -12px;padding:12px}
 .tl [id^=det-]{margin:0 -12px}
 }
+/* 합격 축하 팝업 (type 'congrats') */
+.pp-cg{background:#FBF6EE}
+.pp-cg-in{padding:28px 18px 36px;text-align:center}
+.pp-cg-in p,.pp-cg-in h2,.pp-cg-in h3{margin:0}
+.pp-cg-w{box-sizing:border-box;max-width:352px;aspect-ratio:344/302;margin:0 auto;padding-bottom:14px;background:url(/assets/popup-laurel.svg) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pp-cg-w p{font-size:15px;font-weight:500;color:#7A5A2C}
+.pp-cg-w h2,.pp-cg-w h3,.pp-cg-who{font-family:'Noto Serif KR',serif}
+.pp-cg-w h2{margin-top:4px;font-size:min(43px,10.6vw);font-weight:700;letter-spacing:-.05em;line-height:1.3;color:#6E1A2B;white-space:nowrap}
+.pp-cg-w h3{font-size:25px;font-weight:600;letter-spacing:-.03em;color:#6E1A2B}
+.pp-cg-in .pp-cg-who{margin-top:12px;font-size:min(27px,7.4vw);font-weight:700;color:#2A1A1C;white-space:nowrap}
+.pp-cg-who i{font-style:normal;display:inline-block;transform:translateY(.17em);margin:0 .06em}
+.pp-cg-in .pp-cg-car{margin-top:4px;font-size:16px;font-weight:700;letter-spacing:-.03em;color:#6E1A2B}
+.pp-cg-in .pp-cg-msg{margin-top:6px;font-size:min(15px,4vw);letter-spacing:-.03em;color:#5A484B;white-space:nowrap}

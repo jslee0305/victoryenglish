@@ -9,7 +9,7 @@
 //   style: 'dark' = 버건디 박스, 'light' = 밝은색 박스
 window.TT_SECTIONS = [
   { first: '동덕여고', title: '동덕여고·서문여고 Pre내신 시간표 (1~2월)', open: '1/3(일) 순차 개강', style: 'dark' },
-  { first: '중등부', title: '중등부 12월 시간표', open: '12/16(수) 순차 개강', style: 'light' }
+  { first: '중등부', title: '중등부 1월 시간표', open: '1/4(월) 순차 개강', style: 'light' }
 ];
 
 // 첫 화면 팝업 (여러 개면 컴퓨터에선 나란히, 휴대폰에선 하나씩 차례로 떠요)
@@ -43,13 +43,13 @@ window.TT_POPUPS = [
     photo: '/assets/popup-classroom.jpg', kicker: 'WINTER CLASS', title: '겨울학기 개강 안내',
     items: [
       { small: '동덕여고·서문여고', head: '고등부 Pre내신반', date: '1/3(일)', note: '순차 개강' },
-      { small: '예비중1·2·3', head: '중등부 정규반', date: '12/16(수)', note: '순차 개강' }
+      { small: '예비중1·2·3', head: '중등부 정규반', date: '1/4(월)', note: '순차 개강' }
     ],
     button: { text: '레벨테스트 신청', href: 'https://forms.gle/khnWUiebouB6LyhHA' } }
 ];
 
 // 선생님 이름 색
-window.TT_TEACHER_COLOR = { '유진T': '#B23A48', '지수T': '#2F5BA8', '지현T': '#8A5A00', '강수정 원장님': '#6E1A2B', '효정T': '#2E7D5B' };
+window.TT_TEACHER_COLOR = { '유진T': '#B23A48', '지수T': '#2F5BA8', '지현T': '#8A5A00', '강수정 원장님': '#6E1A2B', '효정T': '#2E7D5B', '정은T': '#6B4FA0' };
 
 /* 반 목록
    고등부 반: name(클래스), freq(이름 옆 작은 글씨, 예: '주 1회'), days(요일), time(수업 시간), clinic(클리닉 시간), teacher, start(개강일), detail(상세보기 내용, 여러 줄이면 ["제목", ["줄1", "줄2"]])
@@ -177,24 +177,23 @@ window.TT_GROUPS = [
     id: "m3", school: "중등부", grade: "예비중3",
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
-      { name: "Seed", days: "월수", time: "월 6:30–9:30 / 수 5:00–8:00", teacher: "지현T", level: "중2–중3", tag: "" },
-      { name: "Seed", days: "화목", time: "7:00–10:00", teacher: "지현T", level: "중2–중3", tag: "" },
-      { name: "Core", days: "화목", time: "5:00–8:00", teacher: "지현T", level: "중3–고1", tag: "마감주의" },
-      { name: "Core 1", days: "수금", time: "6:00–9:00", teacher: "지수T", level: "중3–고1", tag: "마감주의" },
-      { name: "Core 2", days: "수금", time: "6:00–9:00", teacher: "지현T", level: "중3–고1", tag: "" },
-      { name: "Plus", days: "월수", time: "5:00–8:00", teacher: "지수T", level: "고1–고2", tag: "마감주의" }
+      { name: "Seed", days: "월수", time: "월 6:00–9:30 / 수 5:00–8:30", teacher: "정은T", level: "중3", tag: "" },
+      { name: "Seed", days: "화목", time: "6:30–10:00", teacher: "정은T", level: "중3", tag: "New!" },
+      { name: "Core", days: "화목", time: "4:30–8:00", teacher: "정은T", level: "중3–고1", tag: "" },
+      { name: "Core", days: "수금", time: "5:30–9:00", teacher: "효정T", level: "중3–고1", tag: "마감주의" },
+      { name: "Plus", days: "월수", time: "5:00–8:30", teacher: "효정T", level: "고1–고2", tag: "마감주의" }
     ]
   },
   {
     id: "m2", school: "중등부", grade: "예비중2",
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
-      { name: "Seed 1", days: "월금", time: "4:30–7:00", teacher: "지수T", level: "중1–2", tag: "정원마감" },
-      { name: "Seed 2", days: "월금", time: "5:00–7:30", teacher: "지현T", level: "중1–2", tag: "" },
-      { name: "Seed", days: "화목", time: "7:00–9:30", teacher: "지수T", level: "중1–2", tag: "New!" },
+      { name: "Seed 1", days: "월금", time: "5:00–7:30", teacher: "지수T", level: "중2", tag: "정원마감" },
+      { name: "Seed 2", days: "월금", time: "5:00–7:30", teacher: "정은T", level: "중2", tag: "" },
+      { name: "Seed", days: "화목", time: "7:00–9:30", teacher: "지수T", level: "중2", tag: "New!" },
       { name: "Core 1", days: "화목", time: "5:00–7:30", teacher: "지수T", level: "중2–3", tag: "정원마감" },
-      { name: "Core 2", days: "화목", time: "4:30–7:00", teacher: "지현T", level: "중2–3", tag: "" },
-      { name: "Core", days: "월금", time: "4:30–7:00", teacher: "지현T", level: "중2–3", tag: "" },
+      { name: "Core 2", days: "화목", time: "4:30–7:00", teacher: "정은T", level: "중2–3", tag: "" },
+      { name: "Core", days: "월금", time: "4:30–7:00", teacher: "정은T", level: "중2–3", tag: "" },
       { name: "Plus", days: "화목", time: "5:30–8:00", teacher: "지수T", level: "고1", tag: "마감주의" }
     ]
   },
@@ -202,11 +201,13 @@ window.TT_GROUPS = [
     id: "m1", school: "중등부", grade: "예비중1",
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
-      { name: "Seed", days: "화목", time: "3:30–6:00", teacher: "유진T", level: "초6–중1", tag: "정원마감" },
-      { name: "Seed", days: "수금", time: "수 3:30–6:00 / 금 5:00–7:30", teacher: "유진T", level: "초6–중1", tag: "" },
-      { name: "Core", days: "월수", time: "5:00–7:30", teacher: "유진T", level: "중2", tag: "" },
-      { name: "Core", days: "화목", time: "5:00–7:30", teacher: "유진T", level: "중2", tag: "정원마감" },
-      { name: "Plus", days: "월금", time: "3:30–6:00", teacher: "유진T", level: "중3", tag: "마감주의" },
+      { name: "Seed", days: "월수", time: "월 4:30–7:00 / 수 5:00–7:30", teacher: "지수T", level: "중1", tag: "New!" },
+      { name: "Seed", days: "화목", time: "3:30–6:00", teacher: "유진T", level: "중1", tag: "정원마감" },
+      { name: "Seed", days: "수금", time: "수 3:30–6:00 / 금 5:00–7:30", teacher: "유진T", level: "중1", tag: "" },
+      { name: "Core", days: "월수", time: "5:00–7:30", teacher: "유진T", level: "중2–3", tag: "" },
+      { name: "Core", days: "화목", time: "5:00–7:30", teacher: "유진T", level: "중2–3", tag: "정원마감" },
+      { name: "Core", days: "수금", time: "수 5:30–8:00 / 금 4:30–7:00", teacher: "지수T", level: "중2–3", tag: "New!" },
+      { name: "Plus", days: "월금", time: "3:30–6:00", teacher: "유진T", level: "중3–고1", tag: "마감주의" },
       { name: "Plus", days: "화목", time: "6:30–9:00", teacher: "유진T", level: "중3–고1", tag: "" }
     ]
   }

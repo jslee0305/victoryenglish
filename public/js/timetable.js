@@ -137,7 +137,7 @@
             if (g.note) blocks.push(['개별지도', g.note]);
             h += '<div id="det-' + esc(g.id) + '-' + i + '" hidden style="background: #FBF6F4; border-top: 1px dashed #E2C08A; padding: 18px 20px 20px; flex-direction: column; gap: 14px;">' +
               blocks.map(function (b) {
-                return '<div><p style="margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #6E1A2B; border-left: 4px solid #6E1A2B; padding-left: 10px;">' + esc(b[0]) + '</p><p style="margin: 0; padding-left: 14px; font-size: 15px; line-height: 1.7; color: #2A1A1C;">' + (Array.isArray(b[1]) ? b[1].map(esc).join('<br>') : esc(b[1])) + '</p></div>';
+                return '<div><p style="margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #6E1A2B; border-left: 4px solid #6E1A2B; padding-left: 10px;">' + esc(b[0]) + '</p><p style="margin: 0; padding-left: 14px; font-size: 15px; line-height: 1.7; color: #2A1A1C;">' + (Array.isArray(b[1]) ? b[1].map(esc).join('<br>') : esc(b[1]).replace(/\n/g, '<br>')) + '</p></div>';
               }).join('') + '</div>';
           }
         });

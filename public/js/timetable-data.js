@@ -190,9 +190,9 @@ window.TT_GROUPS = [
     id: "m3", school: "중등부", grade: "예비중3",
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
-      { name: "Seed", days: "월수", time: "월 6:00–9:30 / 수 5:00–8:30", teacher: "지현T", level: "중3", tag: "" },
-      { name: "Seed", days: "화목", time: "6:30–10:00", teacher: "지현T", level: "중3", tag: "New!" },
-      { name: "Core", days: "화목", time: "4:30–8:00", teacher: "지현T", level: "중3–고1", tag: "" },
+      { name: "Seed", days: "월수", time: "월 6:00–9:30 / 수 5:00–8:30", teacher: "정은T", level: "중3", tag: "" },
+      { name: "Seed", days: "화목", time: "6:30–10:00", teacher: "정은T", level: "중3", tag: "New!" },
+      { name: "Core", days: "화목", time: "4:30–8:00", teacher: "정은T", level: "중3–고1", tag: "" },
       { name: "Core", days: "수금", time: "5:30–9:00", teacher: "효정T", level: "중3–고1", tag: "마감주의" },
       { name: "Plus", days: "월수", time: "5:00–8:30", teacher: "효정T", level: "고1–고2", tag: "마감주의" }
     ]
@@ -202,11 +202,11 @@ window.TT_GROUPS = [
     note: "정원마감 클래스는 대기접수 가능",
     classes: [
       { name: "Seed 1", days: "월금", time: "5:00–7:30", teacher: "지수T", level: "중2", tag: "정원마감" },
-      { name: "Seed 2", days: "월금", time: "5:00–7:30", teacher: "지현T", level: "중2", tag: "" },
+      { name: "Seed 2", days: "월금", time: "5:00–7:30", teacher: "정은T", level: "중2", tag: "" },
       { name: "Seed", days: "화목", time: "7:00–9:30", teacher: "지수T", level: "중2", tag: "New!" },
       { name: "Core 1", days: "화목", time: "5:00–7:30", teacher: "지수T", level: "중3", tag: "정원마감" },
-      { name: "Core 2", days: "화목", time: "4:30–7:00", teacher: "지현T", level: "중3", tag: "" },
-      { name: "Core", days: "월금", time: "4:30–7:00", teacher: "지현T", level: "중3", tag: "" },
+      { name: "Core 2", days: "화목", time: "4:30–7:00", teacher: "정은T", level: "중3", tag: "" },
+      { name: "Core", days: "월금", time: "4:30–7:00", teacher: "정은T", level: "중3", tag: "" },
       { name: "Plus", days: "화목", time: "5:30–8:00", teacher: "지수T", level: "고1", tag: "마감주의" }
     ]
   },

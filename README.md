@@ -30,6 +30,8 @@
 | 데이터베이스 | Cloudflare D1 `victory-db` (첫 배포 때 자동 생성, 표는 첫 요청 때 자동 생성) |
 | 관리자 비밀번호 | Cloudflare Worker 설정 → Variables and Secrets → `ADMIN_PASSWORD` (Secret) |
 
+방문 시각(2026-12-27): `stat_visits` 표에 방문 한 번을 한 줄로 기록(한국 시각, 30분 안에 이어 보면 같은 방문, 90일 보관). 관리자 화면의 '시간대별 방문'·'최근 방문 기록'이 이 표를 씁니다.
+
 로컬 확인: `.dev.vars`에 `ADMIN_PASSWORD=...` 넣고 `npx wrangler dev`.
 
 ## 첫 화면 팝업 (2026-12-11)

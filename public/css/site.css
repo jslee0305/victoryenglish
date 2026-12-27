@@ -270,3 +270,11 @@ body.has-ct-bar{padding-bottom:calc(60px + env(safe-area-inset-bottom));backgrou
 .pp-cg-who i{font-style:normal;display:inline-block;transform:translateY(.17em);margin:0 .06em}
 .pp-cg-in .pp-cg-car{margin-top:4px;font-size:16px;font-weight:700;letter-spacing:-.03em;color:#6E1A2B}
 .pp-cg-in .pp-cg-msg{margin-top:6px;font-size:min(15px,4vw);letter-spacing:-.03em;color:#5A484B;white-space:nowrap}
+/* 관리자: 시간대별 방문·최근 방문 기록 */
+.st-h-gap{margin-top:52px}
+.st-hours{height:160px;margin-bottom:52px;gap:2px}.st-hours[hidden]{display:none}.st-hours .st-cd{display:block}
+.st-vd{margin:16px 0 4px;font-size:14px;color:#6E1A2B}
+.st-v{display:grid;grid-template-columns:52px 56px 130px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #EFE6E8;font-size:14px}
+.st-v b{color:#6E1A2B;font-size:15px}.st-vm{color:#7A6A6D}.st-vs{font-weight:700}.st-vs,.st-vp{min-width:0;overflow-wrap:anywhere}
+.st-more{display:block;margin:14px auto 0;border:0;background:#F1EAEC;color:#6E1A2B;padding:10px 24px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media (max-width:720px){.st-v{grid-template-columns:48px 48px 1fr;row-gap:2px}.st-vp{grid-column:3}.st-hours .st-cn{font-size:10px}}
